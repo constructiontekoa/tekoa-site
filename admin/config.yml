@@ -1,0 +1,49 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: 'fr'
+
+site_url: https://dev.constructiontekoa.com
+display_url: https://dev.constructiontekoa.com
+logo_url: https://dev.constructiontekoa.com/logo-icone-couleur.png
+
+collections:
+  - name: "settings"
+    label: "⚙️ Paramètres du site"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: "contact"
+        label: "📞 Coordonnées"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { label: "Numéro de téléphone", name: "phone", widget: "string", hint: "Format: 514-256-5600" }
+          - { label: "Adresse courriel", name: "email", widget: "string", hint: "Ex: info@constructiontekoa.com" }
+          - { label: "URL Instagram", name: "instagram_url", widget: "string", hint: "Lien complet avec https://" }
+          - { label: "URL Facebook (laissez vide si pas encore créé)", name: "facebook_url", widget: "string", required: false }
+          - { label: "Licence RBQ", name: "rbq", widget: "string" }
+          - { label: "Zone desservie (FR)", name: "zone_fr", widget: "string" }
+          - { label: "Zone desservie (EN)", name: "zone_en", widget: "string" }
+
+      - name: "hero"
+        label: "🎯 Section Hero (Haut de page)"
+        file: "content/hero.json"
+        format: "json"
+        fields:
+          - { label: "Badge (FR)", name: "badge_fr", widget: "string", hint: "Ex: Entrepreneur général · Grand Montréal" }
+          - { label: "Badge (EN)", name: "badge_en", widget: "string", hint: "Ex: General contractor · Greater Montreal" }
+          - { label: "Titre partie 1 (FR)", name: "title1_fr", widget: "string", hint: "Ex: Bâtir avec" }
+          - { label: "Titre partie 1 (EN)", name: "title1_en", widget: "string", hint: "Ex: Building with" }
+          - { label: "Titre partie 2 en gris (FR)", name: "title2_fr", widget: "string", hint: "Ex: fierté." }
+          - { label: "Titre partie 2 en gris (EN)", name: "title2_en", widget: "string", hint: "Ex: pride." }
+          - { label: "Sous-titre (FR)", name: "subtitle_fr", widget: "text" }
+          - { label: "Sous-titre (EN)", name: "subtitle_en", widget: "text" }
+          - { label: "Statistique 1 - Nombre (ex: 20+)", name: "stat1_num", widget: "string" }
+          - { label: "Statistique 1 - Libellé (FR)", name: "stat1_label_fr", widget: "string" }
+          - { label: "Statistique 1 - Libellé (EN)", name: "stat1_label_en", widget: "string" }
