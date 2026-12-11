@@ -195,6 +195,7 @@ collections:
           - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
 
           - { label: "━━━ Membre 1 ━━━", name: "sm1", widget: "hidden", default: "" }
+          - { label: "📷 Membre 1 - Photo (optionnel)", name: "m1_photo", widget: "image", required: false, hint: "Si vide, les initiales s'affichent à la place" }
           - { label: "Membre 1 - Initiales (2 lettres)", name: "m1_initials", widget: "string" }
           - { label: "Membre 1 - Nom complet", name: "m1_name", widget: "string" }
           - { label: "Membre 1 - Rôle (FR)", name: "m1_role_fr", widget: "string" }
@@ -203,6 +204,7 @@ collections:
           - { label: "Membre 1 - Bio (EN)", name: "m1_bio_en", widget: "text" }
 
           - { label: "━━━ Membre 2 ━━━", name: "sm2", widget: "hidden", default: "" }
+          - { label: "📷 Membre 2 - Photo (optionnel)", name: "m2_photo", widget: "image", required: false, hint: "Si vide, les initiales s'affichent à la place" }
           - { label: "Membre 2 - Initiales", name: "m2_initials", widget: "string" }
           - { label: "Membre 2 - Nom complet", name: "m2_name", widget: "string" }
           - { label: "Membre 2 - Rôle (FR)", name: "m2_role_fr", widget: "string" }
