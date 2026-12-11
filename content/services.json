@@ -7,32 +7,28 @@
   "heading2_en": "build",
   "intro_fr": "De la rénovation intérieure à l'aménagement extérieur, Construction Tekoa prend en charge votre projet de A à Z avec l'expertise d'un entrepreneur général certifié.",
   "intro_en": "From interior renovation to outdoor landscaping, Construction Tekoa handles your project from A to Z with the expertise of a certified general contractor.",
-
   "s1_title_fr": "Rénovation résidentielle",
   "s1_title_en": "Residential renovation",
   "s1_desc_fr": "Transformez votre espace de vie avec des rénovations soignées, des finitions impeccables et un respect total de votre budget et de vos délais.",
   "s1_desc_en": "Transform your living space with meticulous renovations, impeccable finishes, and full respect for your budget and timeline.",
   "s1_items_fr": "Cuisine & salle de bain\nSous-sol & agrandissement\nRevêtements de sol & peinture\nPortes, fenêtres & enveloppe",
   "s1_items_en": "Kitchen & bathroom\nBasement & expansion\nFlooring & paint\nDoors, windows & envelope",
-
   "s2_title_fr": "Rénovation commerciale",
   "s2_title_en": "Commercial renovation",
   "s2_desc_fr": "Locaux commerciaux, bureaux et espaces institutionnels. Des travaux qui respectent les exigences du milieu commercial.",
   "s2_desc_en": "Commercial spaces, offices, and institutional buildings. Work that respects the demands of commercial environments.",
   "s2_items_fr": "Aménagement de bureaux\nRénovation de commerces\nTravaux en milieu occupé\nConformité aux normes",
   "s2_items_en": "Office fit-out\nRetail renovation\nWork in occupied spaces\nCode compliance",
-
   "s3_title_fr": "Excavation",
   "s3_title_en": "Excavation",
   "s3_desc_fr": "Travaux de terrassement, fondations et drainage avec l'équipement adapté à tout type de terrain et de projet.",
   "s3_desc_en": "Earthwork, foundations, and drainage with equipment suited to any terrain and project type.",
   "s3_items_fr": "Terrassement & nivellement\nFondations & drainage\nEntrée d'eau et d'égoût\nRemblayage & compactage\nDémolition & déblaiement",
   "s3_items_en": "Earthwork & leveling\nFoundations & drainage\nWater & sewer connections\nBackfill & compaction\nDemolition & clearing",
-
   "s4_title_fr": "Aménagement paysager",
   "s4_title_en": "Landscaping",
   "s4_desc_fr": "Valorisez votre terrain avec des aménagements extérieurs durables et esthétiques qui prolongent votre espace de vie.",
   "s4_desc_en": "Enhance your property with durable, aesthetic outdoor spaces that extend your living area.",
-  "s4_items_fr": "Allées & entrées de cour\nMurets & bordures\nGazon & engazonnement\nPatios & espaces extérieurs",
-  "s4_items_en": "Pathways & driveways\nRetaining walls & borders\nLawn & sod\nPatios & outdoor spaces"
+  "s4_items_fr": "Allées & entrées de cour\nMurets, bordures & gazon\nPatios & espaces extérieurs",
+  "s4_items_en": "Pathways & driveways\nRetaining walls, borders & lawn\nPatios & outdoor spaces"
 }
