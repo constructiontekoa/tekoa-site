@@ -12,38 +12,265 @@ display_url: https://dev.constructiontekoa.com
 logo_url: https://dev.constructiontekoa.com/logo-icone-couleur.png
 
 collections:
-  - name: "settings"
-    label: "⚙️ Paramètres du site"
+  # ============ 1. COORDONNÉES ============
+  - name: "site"
+    label: "📞 1. Coordonnées & mentions"
     delete: false
-    editor:
-      preview: false
+    editor: {preview: false}
     files:
       - name: "contact"
-        label: "📞 Coordonnées"
+        label: "Coordonnées et mentions"
         file: "content/site.json"
         format: "json"
         fields:
-          - { label: "Numéro de téléphone", name: "phone", widget: "string", hint: "Format: 514-256-5600" }
-          - { label: "Adresse courriel", name: "email", widget: "string", hint: "Ex: info@constructiontekoa.com" }
-          - { label: "URL Instagram", name: "instagram_url", widget: "string", hint: "Lien complet avec https://" }
-          - { label: "URL Facebook (laissez vide si pas encore créé)", name: "facebook_url", widget: "string", required: false }
+          - { label: "Téléphone (format: 514-256-5600)", name: "phone", widget: "string" }
+          - { label: "Courriel", name: "email", widget: "string" }
+          - { label: "URL Instagram", name: "instagram_url", widget: "string" }
+          - { label: "Pseudo Instagram (ex: @tekoa_construction)", name: "instagram_handle", widget: "string" }
+          - { label: "URL Facebook (laisser vide si pas encore)", name: "facebook_url", widget: "string", required: false }
           - { label: "Licence RBQ", name: "rbq", widget: "string" }
+          - { label: "Statut APCHQ (FR)", name: "apchq_fr", widget: "string" }
+          - { label: "Statut APCHQ (EN)", name: "apchq_en", widget: "string" }
           - { label: "Zone desservie (FR)", name: "zone_fr", widget: "string" }
           - { label: "Zone desservie (EN)", name: "zone_en", widget: "string" }
+          - { label: "Copyright (FR)", name: "copyright_fr", widget: "string" }
+          - { label: "Copyright (EN)", name: "copyright_en", widget: "string" }
+          - { label: "Tagline footer (FR)", name: "tagline_fr", widget: "string" }
+          - { label: "Tagline footer (EN)", name: "tagline_en", widget: "string" }
 
+  # ============ 2. HERO ============
+  - name: "hero"
+    label: "🎯 2. Section Hero (haut de page)"
+    delete: false
+    editor: {preview: false}
+    files:
       - name: "hero"
-        label: "🎯 Section Hero (Haut de page)"
+        label: "Section Hero"
         file: "content/hero.json"
         format: "json"
         fields:
-          - { label: "Badge (FR)", name: "badge_fr", widget: "string", hint: "Ex: Entrepreneur général · Grand Montréal" }
-          - { label: "Badge (EN)", name: "badge_en", widget: "string", hint: "Ex: General contractor · Greater Montreal" }
-          - { label: "Titre partie 1 (FR)", name: "title1_fr", widget: "string", hint: "Ex: Bâtir avec" }
-          - { label: "Titre partie 1 (EN)", name: "title1_en", widget: "string", hint: "Ex: Building with" }
-          - { label: "Titre partie 2 en gris (FR)", name: "title2_fr", widget: "string", hint: "Ex: fierté." }
-          - { label: "Titre partie 2 en gris (EN)", name: "title2_en", widget: "string", hint: "Ex: pride." }
+          - { label: "Badge (FR)", name: "badge_fr", widget: "string" }
+          - { label: "Badge (EN)", name: "badge_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "title1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "title1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "title2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "title2_en", widget: "string" }
           - { label: "Sous-titre (FR)", name: "subtitle_fr", widget: "text" }
           - { label: "Sous-titre (EN)", name: "subtitle_en", widget: "text" }
-          - { label: "Statistique 1 - Nombre (ex: 20+)", name: "stat1_num", widget: "string" }
-          - { label: "Statistique 1 - Libellé (FR)", name: "stat1_label_fr", widget: "string" }
-          - { label: "Statistique 1 - Libellé (EN)", name: "stat1_label_en", widget: "string" }
+          - { label: "Bouton CTA 1 (FR)", name: "cta1_fr", widget: "string" }
+          - { label: "Bouton CTA 1 (EN)", name: "cta1_en", widget: "string" }
+          - { label: "Bouton CTA 2 (FR)", name: "cta2_fr", widget: "string" }
+          - { label: "Bouton CTA 2 (EN)", name: "cta2_en", widget: "string" }
+          - { label: "Stat 1 - Nombre", name: "stat1_num", widget: "string" }
+          - { label: "Stat 1 - Libellé (FR, <br> = saut ligne)", name: "stat1_label_fr", widget: "string" }
+          - { label: "Stat 1 - Libellé (EN)", name: "stat1_label_en", widget: "string" }
+          - { label: "Stat 2 - Nombre", name: "stat2_num", widget: "string" }
+          - { label: "Stat 2 - Libellé (FR)", name: "stat2_label_fr", widget: "string" }
+          - { label: "Stat 2 - Libellé (EN)", name: "stat2_label_en", widget: "string" }
+          - { label: "Stat 3 - Nombre", name: "stat3_num", widget: "string" }
+          - { label: "Stat 3 - Libellé (FR)", name: "stat3_label_fr", widget: "string" }
+          - { label: "Stat 3 - Libellé (EN)", name: "stat3_label_en", widget: "string" }
+
+  # ============ 3. SERVICES ============
+  - name: "services"
+    label: "🔧 3. Section Services"
+    delete: false
+    editor: {preview: false}
+    files:
+      - name: "services"
+        label: "Les 4 services"
+        file: "content/services.json"
+        format: "json"
+        fields:
+          - { label: "En-tête (FR)", name: "eyebrow_fr", widget: "string" }
+          - { label: "En-tête (EN)", name: "eyebrow_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "heading1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "heading1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "heading2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
+          - { label: "Intro (FR)", name: "intro_fr", widget: "text" }
+          - { label: "Intro (EN)", name: "intro_en", widget: "text" }
+
+          - { label: "━━━ Service 01 ━━━", name: "sep1", widget: "hidden", default: "" }
+          - { label: "01 Titre (FR)", name: "s1_title_fr", widget: "string" }
+          - { label: "01 Titre (EN)", name: "s1_title_en", widget: "string" }
+          - { label: "01 Description (FR)", name: "s1_desc_fr", widget: "text" }
+          - { label: "01 Description (EN)", name: "s1_desc_en", widget: "text" }
+          - { label: "01 Items FR (un par ligne)", name: "s1_items_fr", widget: "text" }
+          - { label: "01 Items EN (un par ligne)", name: "s1_items_en", widget: "text" }
+
+          - { label: "━━━ Service 02 ━━━", name: "sep2", widget: "hidden", default: "" }
+          - { label: "02 Titre (FR)", name: "s2_title_fr", widget: "string" }
+          - { label: "02 Titre (EN)", name: "s2_title_en", widget: "string" }
+          - { label: "02 Description (FR)", name: "s2_desc_fr", widget: "text" }
+          - { label: "02 Description (EN)", name: "s2_desc_en", widget: "text" }
+          - { label: "02 Items FR", name: "s2_items_fr", widget: "text" }
+          - { label: "02 Items EN", name: "s2_items_en", widget: "text" }
+
+          - { label: "━━━ Service 03 ━━━", name: "sep3", widget: "hidden", default: "" }
+          - { label: "03 Titre (FR)", name: "s3_title_fr", widget: "string" }
+          - { label: "03 Titre (EN)", name: "s3_title_en", widget: "string" }
+          - { label: "03 Description (FR)", name: "s3_desc_fr", widget: "text" }
+          - { label: "03 Description (EN)", name: "s3_desc_en", widget: "text" }
+          - { label: "03 Items FR", name: "s3_items_fr", widget: "text" }
+          - { label: "03 Items EN", name: "s3_items_en", widget: "text" }
+
+          - { label: "━━━ Service 04 ━━━", name: "sep4", widget: "hidden", default: "" }
+          - { label: "04 Titre (FR)", name: "s4_title_fr", widget: "string" }
+          - { label: "04 Titre (EN)", name: "s4_title_en", widget: "string" }
+          - { label: "04 Description (FR)", name: "s4_desc_fr", widget: "text" }
+          - { label: "04 Description (EN)", name: "s4_desc_en", widget: "text" }
+          - { label: "04 Items FR", name: "s4_items_fr", widget: "text" }
+          - { label: "04 Items EN", name: "s4_items_en", widget: "text" }
+
+  # ============ 4. À PROPOS ============
+  - name: "about"
+    label: "📖 4. Section À propos & valeurs"
+    delete: false
+    editor: {preview: false}
+    files:
+      - name: "about"
+        label: "À propos"
+        file: "content/about.json"
+        format: "json"
+        fields:
+          - { label: "En-tête (FR)", name: "eyebrow_fr", widget: "string" }
+          - { label: "En-tête (EN)", name: "eyebrow_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "heading1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "heading1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "heading2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
+          - { label: "Paragraphe 1 (FR)", name: "para1_fr", widget: "text" }
+          - { label: "Paragraphe 1 (EN)", name: "para1_en", widget: "text" }
+          - { label: "Paragraphe 2 (FR)", name: "para2_fr", widget: "text" }
+          - { label: "Paragraphe 2 (EN)", name: "para2_en", widget: "text" }
+          - { label: "Paragraphe 3 (FR)", name: "para3_fr", widget: "text" }
+          - { label: "Paragraphe 3 (EN)", name: "para3_en", widget: "text" }
+
+          - { label: "━━━ Valeur 1 ━━━", name: "sv1", widget: "hidden", default: "" }
+          - { label: "Valeur 1 - Titre (FR)", name: "value1_title_fr", widget: "string" }
+          - { label: "Valeur 1 - Titre (EN)", name: "value1_title_en", widget: "string" }
+          - { label: "Valeur 1 - Description (FR)", name: "value1_desc_fr", widget: "string" }
+          - { label: "Valeur 1 - Description (EN)", name: "value1_desc_en", widget: "string" }
+
+          - { label: "━━━ Valeur 2 ━━━", name: "sv2", widget: "hidden", default: "" }
+          - { label: "Valeur 2 - Titre (FR)", name: "value2_title_fr", widget: "string" }
+          - { label: "Valeur 2 - Titre (EN)", name: "value2_title_en", widget: "string" }
+          - { label: "Valeur 2 - Description (FR)", name: "value2_desc_fr", widget: "string" }
+          - { label: "Valeur 2 - Description (EN)", name: "value2_desc_en", widget: "string" }
+
+          - { label: "━━━ Valeur 3 ━━━", name: "sv3", widget: "hidden", default: "" }
+          - { label: "Valeur 3 - Titre (FR)", name: "value3_title_fr", widget: "string" }
+          - { label: "Valeur 3 - Titre (EN)", name: "value3_title_en", widget: "string" }
+          - { label: "Valeur 3 - Description (FR)", name: "value3_desc_fr", widget: "string" }
+          - { label: "Valeur 3 - Description (EN)", name: "value3_desc_en", widget: "string" }
+
+          - { label: "━━━ Valeur 4 ━━━", name: "sv4", widget: "hidden", default: "" }
+          - { label: "Valeur 4 - Titre (FR)", name: "value4_title_fr", widget: "string" }
+          - { label: "Valeur 4 - Titre (EN)", name: "value4_title_en", widget: "string" }
+          - { label: "Valeur 4 - Description (FR)", name: "value4_desc_fr", widget: "string" }
+          - { label: "Valeur 4 - Description (EN)", name: "value4_desc_en", widget: "string" }
+
+          - { label: "📷 Photo d'équipe", name: "team_photo", widget: "image", required: false, hint: "Format portrait 4:5 recommandé" }
+          - { label: "Boîte or - Nombre (ex: 20+)", name: "badge_num", widget: "string" }
+          - { label: "Boîte or - Libellé (FR)", name: "badge_label_fr", widget: "string" }
+          - { label: "Boîte or - Libellé (EN)", name: "badge_label_en", widget: "string" }
+
+  # ============ 5. ÉQUIPE ============
+  - name: "team"
+    label: "👥 5. Section Équipe"
+    delete: false
+    editor: {preview: false}
+    files:
+      - name: "team"
+        label: "Membres de l'équipe"
+        file: "content/team.json"
+        format: "json"
+        fields:
+          - { label: "En-tête (FR)", name: "eyebrow_fr", widget: "string" }
+          - { label: "En-tête (EN)", name: "eyebrow_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "heading1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "heading1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "heading2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
+
+          - { label: "━━━ Membre 1 ━━━", name: "sm1", widget: "hidden", default: "" }
+          - { label: "Membre 1 - Initiales (2 lettres)", name: "m1_initials", widget: "string" }
+          - { label: "Membre 1 - Nom complet", name: "m1_name", widget: "string" }
+          - { label: "Membre 1 - Rôle (FR)", name: "m1_role_fr", widget: "string" }
+          - { label: "Membre 1 - Rôle (EN)", name: "m1_role_en", widget: "string" }
+          - { label: "Membre 1 - Bio (FR)", name: "m1_bio_fr", widget: "text" }
+          - { label: "Membre 1 - Bio (EN)", name: "m1_bio_en", widget: "text" }
+
+          - { label: "━━━ Membre 2 ━━━", name: "sm2", widget: "hidden", default: "" }
+          - { label: "Membre 2 - Initiales", name: "m2_initials", widget: "string" }
+          - { label: "Membre 2 - Nom complet", name: "m2_name", widget: "string" }
+          - { label: "Membre 2 - Rôle (FR)", name: "m2_role_fr", widget: "string" }
+          - { label: "Membre 2 - Rôle (EN)", name: "m2_role_en", widget: "string" }
+          - { label: "Membre 2 - Bio (FR)", name: "m2_bio_fr", widget: "text" }
+          - { label: "Membre 2 - Bio (EN)", name: "m2_bio_en", widget: "text" }
+
+  # ============ 6. PORTFOLIO ============
+  - name: "portfolio"
+    label: "🖼️ 6. Section Portfolio (galerie 5 photos)"
+    delete: false
+    editor: {preview: false}
+    files:
+      - name: "portfolio"
+        label: "Portfolio"
+        file: "content/portfolio.json"
+        format: "json"
+        fields:
+          - { label: "En-tête (FR)", name: "eyebrow_fr", widget: "string" }
+          - { label: "En-tête (EN)", name: "eyebrow_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "heading1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "heading1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "heading2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
+          - { label: "Intro (FR)", name: "intro_fr", widget: "text" }
+          - { label: "Intro (EN)", name: "intro_en", widget: "text" }
+
+          - { label: "━━━ Photo 1 (grande, à gauche) ━━━", name: "sp1", widget: "hidden", default: "" }
+          - { label: "📷 Photo 1", name: "p1_photo", widget: "image", required: false }
+          - { label: "Photo 1 - Caption (FR)", name: "p1_caption_fr", widget: "string" }
+          - { label: "Photo 1 - Caption (EN)", name: "p1_caption_en", widget: "string" }
+
+          - { label: "━━━ Photo 2 ━━━", name: "sp2", widget: "hidden", default: "" }
+          - { label: "📷 Photo 2", name: "p2_photo", widget: "image", required: false }
+          - { label: "Photo 2 - Caption (FR)", name: "p2_caption_fr", widget: "string" }
+          - { label: "Photo 2 - Caption (EN)", name: "p2_caption_en", widget: "string" }
+
+          - { label: "━━━ Photo 3 ━━━", name: "sp3", widget: "hidden", default: "" }
+          - { label: "📷 Photo 3", name: "p3_photo", widget: "image", required: false }
+          - { label: "Photo 3 - Caption (FR)", name: "p3_caption_fr", widget: "string" }
+          - { label: "Photo 3 - Caption (EN)", name: "p3_caption_en", widget: "string" }
+
+          - { label: "━━━ Photo 4 ━━━", name: "sp4", widget: "hidden", default: "" }
+          - { label: "📷 Photo 4", name: "p4_photo", widget: "image", required: false }
+          - { label: "Photo 4 - Caption (FR)", name: "p4_caption_fr", widget: "string" }
+          - { label: "Photo 4 - Caption (EN)", name: "p4_caption_en", widget: "string" }
+
+          - { label: "━━━ Photo 5 ━━━", name: "sp5", widget: "hidden", default: "" }
+          - { label: "📷 Photo 5", name: "p5_photo", widget: "image", required: false }
+          - { label: "Photo 5 - Caption (FR)", name: "p5_caption_fr", widget: "string" }
+          - { label: "Photo 5 - Caption (EN)", name: "p5_caption_en", widget: "string" }
+
+  # ============ 7. CONTACT ============
+  - name: "contact"
+    label: "✉️ 7. Section Contact (intro)"
+    delete: false
+    editor: {preview: false}
+    files:
+      - name: "contact"
+        label: "Contact"
+        file: "content/contact.json"
+        format: "json"
+        fields:
+          - { label: "En-tête (FR)", name: "eyebrow_fr", widget: "string" }
+          - { label: "En-tête (EN)", name: "eyebrow_en", widget: "string" }
+          - { label: "Titre partie 1 (FR)", name: "heading1_fr", widget: "string" }
+          - { label: "Titre partie 1 (EN)", name: "heading1_en", widget: "string" }
+          - { label: "Titre partie 2 en gris (FR)", name: "heading2_fr", widget: "string" }
+          - { label: "Titre partie 2 en gris (EN)", name: "heading2_en", widget: "string" }
+          - { label: "Intro (FR)", name: "intro_fr", widget: "text" }
+          - { label: "Intro (EN)", name: "intro_en", widget: "text" }

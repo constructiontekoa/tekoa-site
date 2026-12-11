@@ -22,6 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- Netlify Identity widget : détecte les liens d'invitation et gère le login admin -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
 <style>
 /* =============================================
    MAQUETTE V3 — PALETTE INVERSÉE (FOND BLANC)
@@ -741,6 +744,11 @@ footer{
   padding-top:1rem;border-top:1px solid var(--light-gray);line-height:1.7;
 }
 
+/* === Cacher les placeholders quand photo CMS chargée === */
+.gi.has-bg-image .gph{display:none}
+.ib.has-bg-image .iph{display:none}
+.ib.has-bg-image{background-color:transparent}
+
 /* === MODAL POLITIQUE CONFIDENTIALITÉ === */
 .pmodal{
   position:fixed;inset:0;
@@ -925,108 +933,108 @@ footer{
     <img src="logo-vss-couleur.png" alt="">
   </div>
   <div class="hc">
-    <div class="badge" data-fr="Entrepreneur général · Grand Montréal" data-en="General contractor · Greater Montreal">Entrepreneur général · Grand Montréal</div>
-    <h1><span data-fr="Bâtir avec" data-en="Building with">Bâtir avec</span><span class="a" data-fr="fierté." data-en="pride.">fierté.</span></h1>
-    <p class="hsub" data-fr="Rénovation résidentielle et commerciale, excavation et aménagement paysager. Des projets livrés avec rigueur, transparence et savoir-faire depuis plus de 20 ans." data-en="Residential and commercial renovation, excavation, and landscaping. Projects delivered with rigor, transparency, and expertise for over 20 years.">Rénovation résidentielle et commerciale, excavation et aménagement paysager. Des projets livrés avec rigueur, transparence et savoir-faire depuis plus de 20 ans.</p>
+    <div class="badge" data-cms-bi="hero.badge" data-fr="Entrepreneur général · Grand Montréal" data-en="General contractor · Greater Montreal">Entrepreneur général · Grand Montréal</div>
+    <h1><span data-cms-bi="hero.title1" data-fr="Bâtir avec" data-en="Building with">Bâtir avec</span><span class="a" data-cms-bi="hero.title2" data-fr="fierté." data-en="pride.">fierté.</span></h1>
+    <p class="hsub" data-cms-bi="hero.subtitle" data-fr="Rénovation résidentielle et commerciale, excavation et aménagement paysager. Des projets livrés avec rigueur, transparence et savoir-faire depuis plus de 20 ans." data-en="Residential and commercial renovation, excavation, and landscaping. Projects delivered with rigor, transparency, and expertise for over 20 years.">Rénovation résidentielle et commerciale, excavation et aménagement paysager. Des projets livrés avec rigueur, transparence et savoir-faire depuis plus de 20 ans.</p>
     <div class="btns">
-      <a href="#contact" class="bp" data-fr="Obtenir un devis gratuit" data-en="Get a free quote">Obtenir un devis gratuit</a>
-      <a href="#services" class="bo" data-fr="Nos services" data-en="Our services">Nos services</a>
+      <a href="#contact" class="bp" data-cms-bi="hero.cta1" data-fr="Obtenir un devis gratuit" data-en="Get a free quote">Obtenir un devis gratuit</a>
+      <a href="#services" class="bo" data-cms-bi="hero.cta2" data-fr="Nos services" data-en="Our services">Nos services</a>
     </div>
   </div>
   <div class="hstats">
-    <div><div class="sn">20+</div><div class="sl" data-fr="Années<br>d'expérience" data-en="Years<br>of experience">Années<br>d'expérience</div></div>
-    <div><div class="sn">RBQ</div><div class="sl" data-fr="Licence<br>certifiée" data-en="Certified<br>license">Licence<br>certifiée</div></div>
-    <div><div class="sn">100%</div><div class="sl" data-fr="Satisfaction<br>client" data-en="Client<br>satisfaction">Satisfaction<br>client</div></div>
+    <div><div class="sn" data-cms="hero.stat1_num">20+</div><div class="sl" data-cms-bi="hero.stat1_label" data-fr="Années<br>d'expérience" data-en="Years<br>of experience">Années<br>d'expérience</div></div>
+    <div><div class="sn" data-cms="hero.stat2_num">RBQ</div><div class="sl" data-cms-bi="hero.stat2_label" data-fr="Licence<br>certifiée" data-en="Certified<br>license">Licence<br>certifiée</div></div>
+    <div><div class="sn" data-cms="hero.stat3_num">100%</div><div class="sl" data-cms-bi="hero.stat3_label" data-fr="Satisfaction<br>client" data-en="Client<br>satisfaction">Satisfaction<br>client</div></div>
   </div>
 </section>
 
 <section id="services">
   <div class="sh">
-    <div class="stag" data-fr="Nos expertises" data-en="Our expertise">Nos expertises</div>
-    <h2 class="stitle" data-fr="Ce que nous <em>réalisons</em>" data-en="What we <em>build</em>">Ce que nous <em>réalisons</em></h2>
-    <p class="sdesc" data-fr="De la rénovation intérieure à l'aménagement extérieur, Construction Tekoa prend en charge votre projet de A à Z avec l'expertise d'un entrepreneur général certifié." data-en="From interior renovation to outdoor landscaping, Construction Tekoa handles your project from A to Z with the expertise of a certified general contractor.">De la rénovation intérieure à l'aménagement extérieur, Construction Tekoa prend en charge votre projet de A à Z avec l'expertise d'un entrepreneur général certifié.</p>
+    <div class="stag" data-cms-bi="services.eyebrow" data-fr="Nos expertises" data-en="Our expertise">Nos expertises</div>
+    <h2 class="stitle"><span data-cms-bi="services.heading1" data-fr="Ce que nous" data-en="What we">Ce que nous</span> <em data-cms-bi="services.heading2" data-fr="réalisons" data-en="build">réalisons</em></h2>
+    <p class="sdesc" data-cms-bi="services.intro" data-fr="De la rénovation intérieure à l'aménagement extérieur, Construction Tekoa prend en charge votre projet de A à Z avec l'expertise d'un entrepreneur général certifié." data-en="From interior renovation to outdoor landscaping, Construction Tekoa handles your project from A to Z with the expertise of a certified general contractor.">De la rénovation intérieure à l'aménagement extérieur, Construction Tekoa prend en charge votre projet de A à Z avec l'expertise d'un entrepreneur général certifié.</p>
   </div>
   <div class="sg">
-    <div class="sc2"><span class="snum">01</span><span class="sic">🏠</span><h3 class="snm" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</h3><p class="sds" data-fr="Transformez votre espace de vie avec des rénovations soignées, des finitions impeccables et un respect total de votre budget et de vos délais." data-en="Transform your living space with meticulous renovations, impeccable finishes, and full respect for your budget and timeline.">Transformez votre espace de vie avec des rénovations soignées, des finitions impeccables et un respect total de votre budget et de vos délais.</p><ul class="sl2"><li data-fr="Cuisine &amp; salle de bain" data-en="Kitchen &amp; bathroom">Cuisine &amp; salle de bain</li><li data-fr="Sous-sol &amp; agrandissement" data-en="Basement &amp; expansion">Sous-sol &amp; agrandissement</li><li data-fr="Revêtements de sol &amp; peinture" data-en="Flooring &amp; paint">Revêtements de sol &amp; peinture</li><li data-fr="Portes, fenêtres &amp; enveloppe" data-en="Doors, windows &amp; envelope">Portes, fenêtres &amp; enveloppe</li></ul></div>
-    <div class="sc2"><span class="snum">02</span><span class="sic">🏢</span><h3 class="snm" data-fr="Rénovation commerciale" data-en="Commercial renovation">Rénovation commerciale</h3><p class="sds" data-fr="Locaux commerciaux, bureaux et espaces institutionnels. Des travaux qui respectent les exigences du milieu commercial." data-en="Commercial spaces, offices, and institutional buildings. Work that respects the demands of commercial environments.">Locaux commerciaux, bureaux et espaces institutionnels. Des travaux qui respectent les exigences du milieu commercial.</p><ul class="sl2"><li data-fr="Aménagement de bureaux" data-en="Office fit-out">Aménagement de bureaux</li><li data-fr="Rénovation de commerces" data-en="Retail renovation">Rénovation de commerces</li><li data-fr="Travaux en milieu occupé" data-en="Work in occupied spaces">Travaux en milieu occupé</li><li data-fr="Conformité aux normes" data-en="Code compliance">Conformité aux normes</li></ul></div>
-    <div class="sc2"><span class="snum">03</span><span class="sic">⛏️</span><h3 class="snm" data-fr="Excavation" data-en="Excavation">Excavation</h3><p class="sds" data-fr="Travaux de terrassement, fondations et drainage avec l'équipement adapté à tout type de terrain et de projet." data-en="Earthwork, foundations, and drainage with equipment suited to any terrain and project type.">Travaux de terrassement, fondations et drainage avec l'équipement adapté à tout type de terrain et de projet.</p><ul class="sl2"><li data-fr="Terrassement &amp; nivellement" data-en="Earthwork &amp; leveling">Terrassement &amp; nivellement</li><li data-fr="Fondations &amp; drainage" data-en="Foundations &amp; drainage">Fondations &amp; drainage</li><li data-fr="Entrée d'eau et d'égoût" data-en="Water &amp; sewer connections">Entrée d'eau et d'égoût</li><li data-fr="Remblayage &amp; compactage" data-en="Backfill &amp; compaction">Remblayage &amp; compactage</li><li data-fr="Démolition &amp; déblaiement" data-en="Demolition &amp; clearing">Démolition &amp; déblaiement</li></ul></div>
-    <div class="sc2"><span class="snum">04</span><span class="sic">🌿</span><h3 class="snm" data-fr="Aménagement paysager" data-en="Landscaping">Aménagement paysager</h3><p class="sds" data-fr="Valorisez votre terrain avec des aménagements extérieurs durables et esthétiques qui prolongent votre espace de vie." data-en="Enhance your property with durable, aesthetic outdoor spaces that extend your living area.">Valorisez votre terrain avec des aménagements extérieurs durables et esthétiques qui prolongent votre espace de vie.</p><ul class="sl2"><li data-fr="Allées &amp; entrées de cour" data-en="Pathways &amp; driveways">Allées &amp; entrées de cour</li><li data-fr="Murets &amp; bordures" data-en="Retaining walls &amp; borders">Murets &amp; bordures</li><li data-fr="Gazon &amp; engazonnement" data-en="Lawn &amp; sod">Gazon &amp; engazonnement</li><li data-fr="Patios &amp; espaces extérieurs" data-en="Patios &amp; outdoor spaces">Patios &amp; espaces extérieurs</li></ul></div>
+    <div class="sc2"><span class="snum">01</span><span class="sic">🏠</span><h3 class="snm" data-cms-bi="services.s1_title" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</h3><p class="sds" data-cms-bi="services.s1_desc" data-fr="Transformez votre espace de vie avec des rénovations soignées, des finitions impeccables et un respect total de votre budget et de vos délais." data-en="Transform your living space with meticulous renovations, impeccable finishes, and full respect for your budget and timeline.">Transformez votre espace de vie avec des rénovations soignées, des finitions impeccables et un respect total de votre budget et de vos délais.</p><ul class="sl2" data-cms-list="services.s1_items"><li data-fr="Cuisine &amp; salle de bain" data-en="Kitchen &amp; bathroom">Cuisine &amp; salle de bain</li><li data-fr="Sous-sol &amp; agrandissement" data-en="Basement &amp; expansion">Sous-sol &amp; agrandissement</li><li data-fr="Revêtements de sol &amp; peinture" data-en="Flooring &amp; paint">Revêtements de sol &amp; peinture</li><li data-fr="Portes, fenêtres &amp; enveloppe" data-en="Doors, windows &amp; envelope">Portes, fenêtres &amp; enveloppe</li></ul></div>
+    <div class="sc2"><span class="snum">02</span><span class="sic">🏢</span><h3 class="snm" data-cms-bi="services.s2_title" data-fr="Rénovation commerciale" data-en="Commercial renovation">Rénovation commerciale</h3><p class="sds" data-cms-bi="services.s2_desc" data-fr="Locaux commerciaux, bureaux et espaces institutionnels. Des travaux qui respectent les exigences du milieu commercial." data-en="Commercial spaces, offices, and institutional buildings. Work that respects the demands of commercial environments.">Locaux commerciaux, bureaux et espaces institutionnels. Des travaux qui respectent les exigences du milieu commercial.</p><ul class="sl2" data-cms-list="services.s2_items"><li data-fr="Aménagement de bureaux" data-en="Office fit-out">Aménagement de bureaux</li><li data-fr="Rénovation de commerces" data-en="Retail renovation">Rénovation de commerces</li><li data-fr="Travaux en milieu occupé" data-en="Work in occupied spaces">Travaux en milieu occupé</li><li data-fr="Conformité aux normes" data-en="Code compliance">Conformité aux normes</li></ul></div>
+    <div class="sc2"><span class="snum">03</span><span class="sic">⛏️</span><h3 class="snm" data-cms-bi="services.s3_title" data-fr="Excavation" data-en="Excavation">Excavation</h3><p class="sds" data-cms-bi="services.s3_desc" data-fr="Travaux de terrassement, fondations et drainage avec l'équipement adapté à tout type de terrain et de projet." data-en="Earthwork, foundations, and drainage with equipment suited to any terrain and project type.">Travaux de terrassement, fondations et drainage avec l'équipement adapté à tout type de terrain et de projet.</p><ul class="sl2" data-cms-list="services.s3_items"><li data-fr="Terrassement &amp; nivellement" data-en="Earthwork &amp; leveling">Terrassement &amp; nivellement</li><li data-fr="Fondations &amp; drainage" data-en="Foundations &amp; drainage">Fondations &amp; drainage</li><li data-fr="Entrée d'eau et d'égoût" data-en="Water &amp; sewer connections">Entrée d'eau et d'égoût</li><li data-fr="Remblayage &amp; compactage" data-en="Backfill &amp; compaction">Remblayage &amp; compactage</li><li data-fr="Démolition &amp; déblaiement" data-en="Demolition &amp; clearing">Démolition &amp; déblaiement</li></ul></div>
+    <div class="sc2"><span class="snum">04</span><span class="sic">🌿</span><h3 class="snm" data-cms-bi="services.s4_title" data-fr="Aménagement paysager" data-en="Landscaping">Aménagement paysager</h3><p class="sds" data-cms-bi="services.s4_desc" data-fr="Valorisez votre terrain avec des aménagements extérieurs durables et esthétiques qui prolongent votre espace de vie." data-en="Enhance your property with durable, aesthetic outdoor spaces that extend your living area.">Valorisez votre terrain avec des aménagements extérieurs durables et esthétiques qui prolongent votre espace de vie.</p><ul class="sl2" data-cms-list="services.s4_items"><li data-fr="Allées &amp; entrées de cour" data-en="Pathways &amp; driveways">Allées &amp; entrées de cour</li><li data-fr="Murets &amp; bordures" data-en="Retaining walls &amp; borders">Murets &amp; bordures</li><li data-fr="Gazon &amp; engazonnement" data-en="Lawn &amp; sod">Gazon &amp; engazonnement</li><li data-fr="Patios &amp; espaces extérieurs" data-en="Patios &amp; outdoor spaces">Patios &amp; espaces extérieurs</li></ul></div>
   </div>
 </section>
 
 <section id="apropos">
   <div class="ai">
     <div>
-      <div class="stag" data-fr="Notre histoire" data-en="Our story">Notre histoire</div>
-      <h2 class="stitle" data-fr="Une équipe à <em>votre service</em>" data-en="A team at <em>your service</em>">Une équipe à <em>votre service</em></h2>
-      <p class="sdesc" data-fr="Fondée à Laval et active dans toute la grande région de Montréal, Construction Tekoa inc. s'est bâtie sur des valeurs simples mais exigeantes : livrer ce qu'on promet, toujours." data-en="Founded in Laval and active throughout the Greater Montreal area, Construction Tekoa inc. was built on simple but demanding values: deliver what we promise, always.">Fondée à Laval et active dans toute la grande région de Montréal, Construction Tekoa inc. s'est bâtie sur des valeurs simples mais exigeantes : livrer ce qu'on promet, toujours.</p>
-      <p class="sdesc" style="margin-top:.9rem" data-fr="Nos équipes sont parmi les plus efficaces du marché. Nous misons sur l'efficacité d'exécution et la qualité des travaux pour livrer des projets dont nos clients sont fiers à long terme." data-en="Our teams are among the most efficient on the market. We focus on execution efficiency and work quality to deliver projects our clients are proud of for years to come.">Nos équipes sont parmi les plus efficaces du marché. Nous misons sur l'efficacité d'exécution et la qualité des travaux pour livrer des projets dont nos clients sont fiers à long terme.</p>
-      <p class="sdesc" style="margin-top:.9rem" data-fr="En pleine phase de développement, l'entreprise mise sur la rigueur des processus et la satisfaction de chaque client pour bâtir une réputation solide." data-en="In a growth phase, the company relies on process rigor and client satisfaction to build a strong reputation.">En pleine phase de développement, l'entreprise mise sur la rigueur des processus et la satisfaction de chaque client pour bâtir une réputation solide.</p>
+      <div class="stag" data-cms-bi="about.eyebrow" data-fr="Notre histoire" data-en="Our story">Notre histoire</div>
+      <h2 class="stitle"><span data-cms-bi="about.heading1" data-fr="Une équipe à" data-en="A team at">Une équipe à</span> <em data-cms-bi="about.heading2" data-fr="votre service" data-en="your service">votre service</em></h2>
+      <p class="sdesc" data-cms-bi="about.para1" data-fr="Fondée à Laval et active dans toute la grande région de Montréal, Construction Tekoa inc. s'est bâtie sur des valeurs simples mais exigeantes : livrer ce qu'on promet, toujours." data-en="Founded in Laval and active throughout the Greater Montreal area, Construction Tekoa inc. was built on simple but demanding values: deliver what we promise, always.">Fondée à Laval et active dans toute la grande région de Montréal, Construction Tekoa inc. s'est bâtie sur des valeurs simples mais exigeantes : livrer ce qu'on promet, toujours.</p>
+      <p class="sdesc" style="margin-top:.9rem" data-cms-bi="about.para2" data-fr="Nos équipes sont parmi les plus efficaces du marché. Nous misons sur l'efficacité d'exécution et la qualité des travaux pour livrer des projets dont nos clients sont fiers à long terme." data-en="Our teams are among the most efficient on the market. We focus on execution efficiency and work quality to deliver projects our clients are proud of for years to come.">Nos équipes sont parmi les plus efficaces du marché. Nous misons sur l'efficacité d'exécution et la qualité des travaux pour livrer des projets dont nos clients sont fiers à long terme.</p>
+      <p class="sdesc" style="margin-top:.9rem" data-cms-bi="about.para3" data-fr="En pleine phase de développement, l'entreprise mise sur la rigueur des processus et la satisfaction de chaque client pour bâtir une réputation solide." data-en="In a growth phase, the company relies on process rigor and client satisfaction to build a strong reputation.">En pleine phase de développement, l'entreprise mise sur la rigueur des processus et la satisfaction de chaque client pour bâtir une réputation solide.</p>
       <div class="av">
-        <div class="vi"><div class="vn" data-fr="Efficacité" data-en="Efficiency">Efficacité</div><div class="vd" data-fr="Des équipes rodées qui livrent vite et bien, sans compromis." data-en="Seasoned teams that deliver fast and well, without compromise.">Des équipes rodées qui livrent vite et bien, sans compromis.</div></div>
-        <div class="vi"><div class="vn" data-fr="Qualité" data-en="Quality">Qualité</div><div class="vd" data-fr="Des matériaux et techniques sélectionnés pour durer." data-en="Materials and techniques selected to last.">Des matériaux et techniques sélectionnés pour durer.</div></div>
-        <div class="vi"><div class="vn" data-fr="Fiabilité" data-en="Reliability">Fiabilité</div><div class="vd" data-fr="Respect des délais et des engagements, à chaque projet." data-en="Respect for timelines and commitments, on every project.">Respect des délais et des engagements, à chaque projet.</div></div>
-        <div class="vi"><div class="vn" data-fr="Satisfaction" data-en="Satisfaction">Satisfaction</div><div class="vd" data-fr="Votre satisfaction est notre meilleure carte de visite." data-en="Your satisfaction is our best calling card.">Votre satisfaction est notre meilleure carte de visite.</div></div>
+        <div class="vi"><div class="vn" data-cms-bi="about.value1_title" data-fr="Efficacité" data-en="Efficiency">Efficacité</div><div class="vd" data-cms-bi="about.value1_desc" data-fr="Des équipes rodées qui livrent vite et bien, sans compromis." data-en="Seasoned teams that deliver fast and well, without compromise.">Des équipes rodées qui livrent vite et bien, sans compromis.</div></div>
+        <div class="vi"><div class="vn" data-cms-bi="about.value2_title" data-fr="Qualité" data-en="Quality">Qualité</div><div class="vd" data-cms-bi="about.value2_desc" data-fr="Des matériaux et techniques sélectionnés pour durer." data-en="Materials and techniques selected to last.">Des matériaux et techniques sélectionnés pour durer.</div></div>
+        <div class="vi"><div class="vn" data-cms-bi="about.value3_title" data-fr="Fiabilité" data-en="Reliability">Fiabilité</div><div class="vd" data-cms-bi="about.value3_desc" data-fr="Respect des délais et des engagements, à chaque projet." data-en="Respect for timelines and commitments, on every project.">Respect des délais et des engagements, à chaque projet.</div></div>
+        <div class="vi"><div class="vn" data-cms-bi="about.value4_title" data-fr="Satisfaction" data-en="Satisfaction">Satisfaction</div><div class="vd" data-cms-bi="about.value4_desc" data-fr="Votre satisfaction est notre meilleure carte de visite." data-en="Your satisfaction is our best calling card.">Votre satisfaction est notre meilleure carte de visite.</div></div>
       </div>
     </div>
     <div class="avis">
       <div class="acr"></div>
-      <div class="ib"><div class="iph"><span class="ico">🏗️</span><p data-fr="Photo de l'équipe<br>à ajouter" data-en="Team photo<br>to come">Photo de l'équipe<br>à ajouter</p></div></div>
-      <div class="abadge"><div class="abn">20+</div><div class="abl" data-fr="Ans d'expérience" data-en="Years of experience">Ans d'expérience</div></div>
+      <div class="ib" data-cms-bg="about.team_photo"><div class="iph"><span class="ico">🏗️</span><p data-fr="Photo de l'équipe<br>à ajouter" data-en="Team photo<br>to come">Photo de l'équipe<br>à ajouter</p></div></div>
+      <div class="abadge"><div class="abn" data-cms="about.badge_num">20+</div><div class="abl" data-cms-bi="about.badge_label" data-fr="Ans d'expérience" data-en="Years of experience">Ans d'expérience</div></div>
     </div>
   </div>
   <div class="ts">
-    <div class="stag" data-fr="L'équipe" data-en="The team">L'équipe</div>
-    <h3 class="stitle" style="font-size:clamp(1.5rem,3vw,2.3rem)" data-fr="Les visages <em>derrière Tekoa</em>" data-en="The faces <em>behind Tekoa</em>">Les visages <em>derrière Tekoa</em></h3>
+    <div class="stag" data-cms-bi="team.eyebrow" data-fr="L'équipe" data-en="The team">L'équipe</div>
+    <h3 class="stitle" style="font-size:clamp(1.5rem,3vw,2.3rem)"><span data-cms-bi="team.heading1" data-fr="Les visages" data-en="The faces">Les visages</span> <em data-cms-bi="team.heading2" data-fr="derrière Tekoa" data-en="behind Tekoa">derrière Tekoa</em></h3>
     <div class="tg">
-      <div class="tc"><div class="tav">LC</div><div><div class="tn">Luc Chayer</div><div class="tr" data-fr="Entrepreneur Général · Fondateur" data-en="General Contractor · Founder">Entrepreneur Général · Fondateur</div><div class="tb" data-fr="Titulaire d'une licence RBQ et membre de l'APCHQ, Luc cumule près de 25 ans d'expérience dans la construction et l'excavation de grands projets. Il dirige les opérations terrain avec rigueur et un savoir-faire éprouvé en rénovation résidentielle et commerciale au Québec." data-en="Holder of an RBQ license and APCHQ member, Luc has nearly 25 years of experience in construction and excavation of major projects. He leads field operations with rigor and proven expertise in residential and commercial renovation in Quebec.">Titulaire d'une licence RBQ et membre de l'APCHQ, Luc cumule près de 25 ans d'expérience dans la construction et l'excavation de grands projets. Il dirige les opérations terrain avec rigueur et un savoir-faire éprouvé en rénovation résidentielle et commerciale au Québec.</div></div></div>
-      <div class="tc"><div class="tav">AB</div><div><div class="tn">Annie-Claude Bourque</div><div class="tr" data-fr="Direction Administrative · Associée" data-en="Administrative Director · Partner">Direction Administrative · Associée</div><div class="tb" data-fr="Responsable de la coordination administrative et de la relation client, Annie-Claude s'assure que chaque projet se déroule avec fluidité et transparence." data-en="Responsible for administrative coordination and client relations, Annie-Claude ensures every project runs smoothly and transparently.">Responsable de la coordination administrative et de la relation client, Annie-Claude s'assure que chaque projet se déroule avec fluidité et transparence.</div></div></div>
+      <div class="tc"><div class="tav" data-cms="team.m1_initials">LC</div><div><div class="tn" data-cms="team.m1_name">Luc Chayer</div><div class="tr" data-cms-bi="team.m1_role" data-fr="Entrepreneur Général · Fondateur" data-en="General Contractor · Founder">Entrepreneur Général · Fondateur</div><div class="tb" data-cms-bi="team.m1_bio" data-fr="Titulaire d'une licence RBQ et membre de l'APCHQ, Luc cumule près de 25 ans d'expérience dans la construction et l'excavation de grands projets. Il dirige les opérations terrain avec rigueur et un savoir-faire éprouvé en rénovation résidentielle et commerciale au Québec." data-en="Holder of an RBQ license and APCHQ member, Luc has nearly 25 years of experience in construction and excavation of major projects. He leads field operations with rigor and proven expertise in residential and commercial renovation in Quebec.">Titulaire d'une licence RBQ et membre de l'APCHQ, Luc cumule près de 25 ans d'expérience dans la construction et l'excavation de grands projets. Il dirige les opérations terrain avec rigueur et un savoir-faire éprouvé en rénovation résidentielle et commerciale au Québec.</div></div></div>
+      <div class="tc"><div class="tav" data-cms="team.m2_initials">AB</div><div><div class="tn" data-cms="team.m2_name">Annie-Claude Bourque</div><div class="tr" data-cms-bi="team.m2_role" data-fr="Direction Administrative · Associée" data-en="Administrative Director · Partner">Direction Administrative · Associée</div><div class="tb" data-cms-bi="team.m2_bio" data-fr="Responsable de la coordination administrative et de la relation client, Annie-Claude s'assure que chaque projet se déroule avec fluidité et transparence." data-en="Responsible for administrative coordination and client relations, Annie-Claude ensures every project runs smoothly and transparently.">Responsable de la coordination administrative et de la relation client, Annie-Claude s'assure que chaque projet se déroule avec fluidité et transparence.</div></div></div>
     </div>
   </div>
 </section>
 
 <section id="realisations">
   <div class="rh">
-    <div><div class="stag" data-fr="Portfolio" data-en="Portfolio">Portfolio</div><h2 class="stitle" data-fr="Nos <em>réalisations</em>" data-en="Our <em>projects</em>">Nos <em>réalisations</em></h2></div>
-    <p style="font-size:.98rem;color:var(--gray);max-width:340px;line-height:1.7" data-fr="Chaque projet est une nouvelle occasion de dépasser les attentes de nos clients." data-en="Every project is a new opportunity to exceed our clients' expectations.">Chaque projet est une nouvelle occasion de dépasser les attentes de nos clients.</p>
+    <div><div class="stag" data-cms-bi="portfolio.eyebrow" data-fr="Portfolio" data-en="Portfolio">Portfolio</div><h2 class="stitle"><span data-cms-bi="portfolio.heading1" data-fr="Nos" data-en="Our">Nos</span> <em data-cms-bi="portfolio.heading2" data-fr="réalisations" data-en="projects">réalisations</em></h2></div>
+    <p style="font-size:.98rem;color:var(--gray);max-width:340px;line-height:1.7" data-cms-bi="portfolio.intro" data-fr="Chaque projet est une nouvelle occasion de dépasser les attentes de nos clients." data-en="Every project is a new opportunity to exceed our clients' expectations.">Chaque projet est une nouvelle occasion de dépasser les attentes de nos clients.</p>
   </div>
   <div class="gg">
-    <div class="gi"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</div></div></div>
-    <div class="gi"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-fr="Aménagement paysager" data-en="Landscaping">Aménagement paysager</div></div></div>
-    <div class="gi"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-fr="Excavation" data-en="Excavation">Excavation</div></div></div>
-    <div class="gi"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-fr="Rénovation commerciale" data-en="Commercial renovation">Rénovation commerciale</div></div></div>
-    <div class="gi"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</div></div></div>
+    <div class="gi" data-cms-bg="portfolio.p1_photo"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-cms-bi="portfolio.p1_caption" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</div></div></div>
+    <div class="gi" data-cms-bg="portfolio.p2_photo"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-cms-bi="portfolio.p2_caption" data-fr="Aménagement paysager" data-en="Landscaping">Aménagement paysager</div></div></div>
+    <div class="gi" data-cms-bg="portfolio.p3_photo"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-cms-bi="portfolio.p3_caption" data-fr="Excavation" data-en="Excavation">Excavation</div></div></div>
+    <div class="gi" data-cms-bg="portfolio.p4_photo"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-cms-bi="portfolio.p4_caption" data-fr="Rénovation commerciale" data-en="Commercial renovation">Rénovation commerciale</div></div></div>
+    <div class="gi" data-cms-bg="portfolio.p5_photo"><div class="gph"><span>📷</span><p data-fr="Photo à venir" data-en="Photo coming">Photo à venir</p></div><div class="gho"><div class="gl" data-cms-bi="portfolio.p5_caption" data-fr="Rénovation résidentielle" data-en="Residential renovation">Rénovation résidentielle</div></div></div>
   </div>
 </section>
 
 <section id="credibilite">
   <div class="cgrid">
-    <div class="ci"><span class="cico">🏛️</span><div class="clb" data-fr="Licence RBQ" data-en="RBQ License">Licence RBQ</div><div class="cv">5805-6995-01</div></div>
-    <div class="ci"><span class="cico">🤝</span><div class="clb" data-fr="Membre APCHQ" data-en="APCHQ Member">Membre APCHQ</div><div class="cv" data-fr="Certifié" data-en="Certified">Certifié</div></div>
+    <div class="ci"><span class="cico">🏛️</span><div class="clb" data-fr="Licence RBQ" data-en="RBQ License">Licence RBQ</div><div class="cv" data-cms="site.rbq">5805-6995-01</div></div>
+    <div class="ci"><span class="cico">🤝</span><div class="clb" data-fr="Membre APCHQ" data-en="APCHQ Member">Membre APCHQ</div><div class="cv" data-cms-bi="site.apchq" data-fr="Certifié" data-en="Certified">Certifié</div></div>
     <div class="ci">
       <a href="https://www.instagram.com/tekoa_construction/" target="_blank" rel="noopener noreferrer" data-cms="site.instagram_url" style="display:flex;flex-direction:column;align-items:center;min-height:120px;justify-content:center">
         <span class="cico">📸</span>
         <div class="clb">Instagram</div>
-        <div class="cv">@tekoa_construction</div>
+        <div class="cv" data-cms="site.instagram_handle">@tekoa_construction</div>
       </a>
     </div>
     <div class="ci">
       <a href="#" onclick="event.preventDefault();alert(currentLang==='en'?'The Facebook page is being created. The link will be added soon.':'La page Facebook est en cours de création. Le lien sera ajouté prochainement.');" style="display:flex;flex-direction:column;align-items:center;min-height:120px;justify-content:center">
         <span class="cico">📘</span>
         <div class="clb">Facebook</div>
-        <div class="cv" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</div>
+        <div class="cv" data-cms-bi="site.facebook_label" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</div>
       </a>
     </div>
-    <div class="ci"><span class="cico">📍</span><div class="clb" data-fr="Zone desservie" data-en="Service area">Zone desservie</div><div class="cv" data-fr="Grand Montréal" data-en="Greater Montreal">Grand Montréal</div></div>
+    <div class="ci"><span class="cico">📍</span><div class="clb" data-fr="Zone desservie" data-en="Service area">Zone desservie</div><div class="cv" data-cms-bi="site.zone" data-fr="Grand Montréal" data-en="Greater Montreal">Grand Montréal</div></div>
   </div>
 </section>
 
 <section id="contact">
   <div class="coi">
     <div>
-      <div class="stag" data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</div>
-      <h2 class="stitle" data-fr="Parlez-nous de votre <em>projet</em>" data-en="Tell us about your <em>project</em>">Parlez-nous de votre <em>projet</em></h2>
-      <p class="sdesc" style="margin-bottom:2.5rem" data-fr="Une idée de rénovation? Un terrain à préparer? Obtenez une soumission gratuite et sans engagement. Nous répondons rapidement." data-en="A renovation idea? Land to prepare? Get a free, no-obligation quote. We respond quickly.">Une idée de rénovation? Un terrain à préparer? Obtenez une soumission gratuite et sans engagement. Nous répondons rapidement.</p>
+      <div class="stag" data-cms-bi="contact.eyebrow" data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</div>
+      <h2 class="stitle"><span data-cms-bi="contact.heading1" data-fr="Parlez-nous de votre" data-en="Tell us about your">Parlez-nous de votre</span> <em data-cms-bi="contact.heading2" data-fr="projet" data-en="project">projet</em></h2>
+      <p class="sdesc" style="margin-bottom:2.5rem" data-cms-bi="contact.intro" data-fr="Une idée de rénovation? Un terrain à préparer? Obtenez une soumission gratuite et sans engagement. Nous répondons rapidement." data-en="A renovation idea? Land to prepare? Get a free, no-obligation quote. We respond quickly.">Une idée de rénovation? Un terrain à préparer? Obtenez une soumission gratuite et sans engagement. Nous répondons rapidement.</p>
       <div class="cl"><div class="cic">📞</div><div class="ct"><label data-fr="Téléphone" data-en="Phone">Téléphone</label><a href="tel:5142565600" data-cms="site.phone">514-256-5600</a></div></div>
       <div class="cl"><div class="cic">✉️</div><div class="ct"><label data-fr="Courriel" data-en="Email">Courriel</label><a href="mailto:info@constructiontekoa.com" data-cms="site.email">info@constructiontekoa.com</a></div></div>
       <div class="cl"><div class="cic">📸</div><div class="ct"><label>Instagram</label><a href="https://www.instagram.com/tekoa_construction/" target="_blank" rel="noopener noreferrer" data-cms="site.instagram_url">@tekoa_construction</a></div></div>
@@ -1143,8 +1151,8 @@ footer{
     <div class="fc" data-fr="© 2026 Construction Tekoa inc. Tous droits réservés.<br><a href='tel:5142565600'>514-256-5600</a> · <a href='mailto:info@constructiontekoa.com'>info@constructiontekoa.com</a><br><span style='font-size:.7rem;color:var(--gray)'>Licence RBQ : 5805-6995-01 · Membre APCHQ · <a href='https://www.instagram.com/tekoa_construction/' target='_blank' rel='noopener noreferrer'>@tekoa_construction</a></span>" data-en="© 2026 Construction Tekoa inc. All rights reserved.<br><a href='tel:5142565600'>514-256-5600</a> · <a href='mailto:info@constructiontekoa.com'>info@constructiontekoa.com</a><br><span style='font-size:.7rem;color:var(--gray)'>RBQ License: 5805-6995-01 · APCHQ Member · <a href='https://www.instagram.com/tekoa_construction/' target='_blank' rel='noopener noreferrer'>@tekoa_construction</a></span>">© 2026 Construction Tekoa inc. Tous droits réservés.<br><a href="tel:5142565600" data-cms="site.phone">514-256-5600</a> · <a href="mailto:info@constructiontekoa.com" data-cms="site.email">info@constructiontekoa.com</a><br><span style="font-size:.7rem;color:var(--gray)">Licence RBQ : 5805-6995-01 · Membre APCHQ · <a href="https://www.instagram.com/tekoa_construction/" target="_blank" rel="noopener noreferrer" data-cms="site.instagram_url">@tekoa_construction</a></span></div>
     <nav class="fn"><a href="#services" data-fr="Services" data-en="Services">Services</a><a href="#realisations" data-fr="Réalisations" data-en="Portfolio">Réalisations</a><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></nav>
   </div>
-  <div class="tagline" data-fr="Créer · Simplifier · Performer" data-en="Create · Simplify · Perform">Créer · Simplifier · Performer</div>
-  <div class="footer-admin"><a onclick="openAdmin()">Admin</a></div>
+  <div class="tagline" data-cms-bi="site.tagline" data-fr="Créer · Simplifier · Performer" data-en="Create · Simplify · Perform">Créer · Simplifier · Performer</div>
+  <div class="footer-admin"><a href="/admin/" data-fr="Admin" data-en="Admin">Admin</a></div>
 </footer>
 
 <script>
@@ -1324,17 +1332,36 @@ document.getElementById('adminModal').addEventListener('click',e=>{
 });
 
 /* ============================================================
+   NETLIFY IDENTITY — Gère invitations et redirige vers /admin/
+============================================================ */
+if(window.netlifyIdentity){
+  window.netlifyIdentity.on('init',user=>{
+    if(!user){
+      window.netlifyIdentity.on('login',()=>{
+        document.location.href='/admin/';
+      });
+    }
+  });
+  // Redirige automatiquement vers /admin/ si on détecte un token d'invitation sur la page d'accueil
+  if(location.hash.indexOf('invite_token=')>-1 || location.hash.indexOf('recovery_token=')>-1){
+    location.href='/admin/'+location.hash;
+  }
+}
+
+/* ============================================================
    CMS LOADER — Charge le contenu depuis content/*.json
    Mis à jour automatiquement par Decap CMS via GitHub
 ============================================================ */
 (function loadCMSContent(){
   function applyData(data,prefix){
+    if(!data)return;
     Object.keys(data).forEach(key=>{
       const fullKey=prefix?(prefix+'.'+key):key;
       const val=data[key];
+      if(val==null||val==='')return;
+      // 1. Elements avec data-cms (texte / href / src direct)
       document.querySelectorAll(`[data-cms="${fullKey}"]`).forEach(el=>{
         if(el.tagName==='A'){
-          // Liens : mise à jour href ET texte visible selon le type
           if(fullKey==='site.phone'){
             el.href='tel:'+String(val).replace(/\D/g,'');
             el.textContent=val;
@@ -1344,10 +1371,10 @@ document.getElementById('adminModal').addEventListener('click',e=>{
           } else if(fullKey==='site.instagram_url'){
             el.href=val;
           } else if(fullKey==='site.facebook_url'){
-            if(val && val.length>0){
-              el.href=val;
-              el.removeAttribute('onclick');
-            }
+            el.href=val;
+            el.removeAttribute('onclick');
+            el.setAttribute('target','_blank');
+            el.setAttribute('rel','noopener noreferrer');
           } else {
             el.textContent=val;
           }
@@ -1357,24 +1384,66 @@ document.getElementById('adminModal').addEventListener('click',e=>{
           el.innerHTML=val;
         }
       });
-      // Met aussi à jour les attributs data-fr/data-en pour le switch langue
+      // 2. Elements avec data-cms-bg (image en background CSS)
+      document.querySelectorAll(`[data-cms-bg="${fullKey}"]`).forEach(el=>{
+        el.style.backgroundImage='url("'+val+'")';
+        el.style.backgroundSize='cover';
+        el.style.backgroundPosition='center';
+        el.classList.add('has-bg-image');
+      });
+      // 3. Elements avec data-cms-list (texte multiligne -> liste <li>)
+      // Convention : data-cms-list="services.s1_items" lit _fr et _en automatiquement
+      if(fullKey.endsWith('_fr')||fullKey.endsWith('_en')){
+        const base=fullKey.slice(0,-3);
+        const suffix=fullKey.slice(-2);
+        document.querySelectorAll(`[data-cms-list="${base}"]`).forEach(el=>{
+          el.setAttribute('data-'+suffix+'-list',val);
+        });
+      }
+      // 4. Met à jour les data-fr / data-en pour éléments bilingues
       if(fullKey.endsWith('_fr')){
-        const base=fullKey.replace(/_fr$/,'');
-        document.querySelectorAll(`[data-cms-base="${base}"]`).forEach(el=>el.setAttribute('data-fr',val));
+        const base=fullKey.slice(0,-3);
+        document.querySelectorAll(`[data-cms-bi="${base}"]`).forEach(el=>el.setAttribute('data-fr',val));
       }
       if(fullKey.endsWith('_en')){
-        const base=fullKey.replace(/_en$/,'');
-        document.querySelectorAll(`[data-cms-base="${base}"]`).forEach(el=>el.setAttribute('data-en',val));
+        const base=fullKey.slice(0,-3);
+        document.querySelectorAll(`[data-cms-bi="${base}"]`).forEach(el=>el.setAttribute('data-en',val));
+      }
+    });
+  }
+  // Après tout chargement, on reconstruit les <ul> à partir des data-fr-list/data-en-list
+  function rebuildLists(){
+    document.querySelectorAll('ul[data-fr-list]').forEach(ul=>{
+      const fr=(ul.getAttribute('data-fr-list')||'').split('\n').filter(l=>l.trim());
+      const en=(ul.getAttribute('data-en-list')||'').split('\n').filter(l=>l.trim());
+      ul.innerHTML='';
+      const maxLen=Math.max(fr.length,en.length);
+      for(let i=0;i<maxLen;i++){
+        const li=document.createElement('li');
+        li.setAttribute('data-fr',fr[i]||'');
+        li.setAttribute('data-en',en[i]||fr[i]||'');
+        li.textContent=fr[i]||'';
+        ul.appendChild(li);
       }
     });
   }
   Promise.all([
     fetch('content/site.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
-    fetch('content/hero.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
-  ]).then(([site,hero])=>{
+    fetch('content/hero.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('content/services.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('content/about.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('content/team.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('content/portfolio.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('content/contact.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+  ]).then(([site,hero,services,about,team,portfolio,contact])=>{
     applyData(site,'site');
     applyData(hero,'hero');
-    // Ré-applique la langue pour refléter les nouvelles valeurs data-fr/data-en
+    applyData(services,'services');
+    applyData(about,'about');
+    applyData(team,'team');
+    applyData(portfolio,'portfolio');
+    applyData(contact,'contact');
+    rebuildLists();
     if(typeof applyLang==='function')applyLang(currentLang);
   }).catch(e=>console.warn('CMS content load failed:',e));
 })();

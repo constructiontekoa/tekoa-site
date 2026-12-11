@@ -2,8 +2,15 @@
   "phone": "514-256-5600",
   "email": "info@constructiontekoa.com",
   "instagram_url": "https://www.instagram.com/tekoa_construction/",
+  "instagram_handle": "@tekoa_construction",
   "facebook_url": "",
   "rbq": "5805-6995-01",
+  "apchq_fr": "Certifié",
+  "apchq_en": "Certified",
   "zone_fr": "Grand Montréal",
-  "zone_en": "Greater Montreal"
+  "zone_en": "Greater Montreal",
+  "copyright_fr": "© 2026 Construction Tekoa inc. Tous droits réservés.",
+  "copyright_en": "© 2026 Construction Tekoa inc. All rights reserved.",
+  "tagline_fr": "Créer · Simplifier · Performer",
+  "tagline_en": "Create · Simplify · Perform"
 }
