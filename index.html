@@ -692,58 +692,6 @@ footer{
 }
 .footer-admin a:hover{opacity:1;color:var(--white)}
 
-/* === MODAL ADMIN === */
-.admin-modal{
-  position:fixed;inset:0;background:rgba(0,0,0,.85);
-  z-index:9999;display:none;
-  align-items:center;justify-content:center;padding:1rem;
-}
-.admin-modal.open{display:flex}
-.admin-card{
-  background:var(--white);border:2px solid var(--black);
-  max-width:440px;width:100%;padding:2.5rem 2.2rem;position:relative;
-}
-.admin-close{
-  position:absolute;top:.8rem;right:1rem;
-  width:44px;height:44px;
-  font-size:1.6rem;color:var(--gray);
-  cursor:pointer;background:none;border:none;
-  display:flex;align-items:center;justify-content:center;
-}
-.admin-title{
-  font-family:var(--f-title);
-  font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--black);margin-bottom:.5rem;
-}
-.admin-sub{font-size:.85rem;color:var(--gray);margin-bottom:1.6rem;line-height:1.7}
-.admin-field{margin-bottom:1rem}
-.admin-field label{
-  display:block;font-family:var(--f-title);
-  font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--gray);margin-bottom:.3rem;
-}
-.admin-field input{
-  width:100%;background:var(--ultra-light);
-  border:1.5px solid var(--gray);
-  padding:.9rem 1rem;
-  color:var(--black);font-family:var(--f-body);
-  font-size:16px;outline:none;min-height:50px;
-  border-radius:0;-webkit-appearance:none;
-}
-.admin-field input:focus{border-color:var(--black);background:var(--white)}
-.admin-btn{
-  width:100%;background:var(--black);color:var(--white);border:none;
-  padding:1rem;font-family:var(--f-title);
-  font-size:.85rem;letter-spacing:2px;text-transform:uppercase;
-  cursor:pointer;min-height:52px;
-}
-.admin-btn:hover{background:var(--soft-black)}
-.admin-err{color:#c00;font-size:.85rem;margin-top:.6rem;display:none}
-.admin-info{
-  font-size:.75rem;color:var(--gray);margin-top:1.3rem;
-  padding-top:1rem;border-top:1px solid var(--light-gray);line-height:1.7;
-}
-
 /* === Cacher les placeholders quand photo CMS chargée === */
 .gi.has-bg-image .gph{display:none}
 .ib.has-bg-image .iph{display:none}
@@ -1102,32 +1050,6 @@ footer{
   </div>
 </section>
 
-<!-- INPUT fichier caché pour upload logo admin -->
-<input type="file" id="logoUpload" accept="image/*" style="display:none">
-<input type="file" id="imageUpload" accept="image/*" style="display:none">
-
-<!-- MODAL ADMIN -->
-<div class="admin-modal" id="adminModal" role="dialog" aria-label="Admin login">
-  <div class="admin-card">
-    <button class="admin-close" onclick="closeAdmin()" aria-label="Fermer">×</button>
-    <div class="admin-title" data-fr="Connexion admin" data-en="Admin login">Connexion admin</div>
-    <div class="admin-sub" data-fr="Accès réservé à l'administrateur du site pour modifier les textes et les photos." data-en="Reserved for the site administrator to edit texts and photos.">Accès réservé à l'administrateur du site pour modifier les textes et les photos.</div>
-    <form onsubmit="loginAdmin(event)">
-      <div class="admin-field">
-        <label data-fr="Nom d'utilisateur" data-en="Username">Nom d'utilisateur</label>
-        <input type="text" id="adminUser" autocomplete="username" required>
-      </div>
-      <div class="admin-field">
-        <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
-        <input type="password" id="adminPass" autocomplete="current-password" required>
-      </div>
-      <button type="submit" class="admin-btn" data-fr="Se connecter" data-en="Log in">Se connecter</button>
-      <div class="admin-err" id="adminErr" data-fr="Identifiants incorrects." data-en="Invalid credentials.">Identifiants incorrects.</div>
-    </form>
-    <div class="admin-info" data-fr="Accès réservé à Construction Tekoa inc. Une fois connecté vous pourrez éditer tous les textes et remplacer le logo et les photos." data-en="Reserved for Construction Tekoa inc. Once logged in, you will be able to edit all texts and replace the logo and photos.">Accès réservé à Construction Tekoa inc. Une fois connecté vous pourrez éditer tous les textes et remplacer le logo et les photos.</div>
-  </div>
-</div>
-
 <!-- MODAL POLITIQUE DE CONFIDENTIALITÉ (Loi 25) -->
 <div class="pmodal" id="privacyModal" role="dialog" aria-label="Politique de confidentialité">
   <div class="pcard">
@@ -1196,7 +1118,7 @@ document.getElementById('privacyModal').addEventListener('click',e=>{
   if(e.target.id==='privacyModal')closePrivacy();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closePrivacy();closeAdmin();}
+  if(e.key==='Escape')closePrivacy();
 });
 
 /* ===== LANGUE FR/EN ===== */
@@ -1312,25 +1234,10 @@ function handleSubmit(e){
   },1200);
 }
 
-/* ===== ADMIN ===== */
-const ADMIN_USER='admin';
-const ADMIN_PASS='1328Jack!';
-function openAdmin(){document.getElementById('adminModal').classList.add('open');document.body.style.overflow='hidden';}
-function closeAdmin(){document.getElementById('adminModal').classList.remove('open');document.getElementById('adminErr').style.display='none';document.body.style.overflow='';}
-function loginAdmin(e){
-  e.preventDefault();
-  const u=document.getElementById('adminUser').value.trim();
-  const p=document.getElementById('adminPass').value;
-  if(u===ADMIN_USER && p===ADMIN_PASS){
-    closeAdmin();
-    alert(currentLang==='en'?'✓ Admin login successful. Edit mode will be fully available after final deployment.':'✓ Connexion admin réussie. Le mode édition sera pleinement disponible après le déploiement final.');
-  } else {
-    document.getElementById('adminErr').style.display='block';
-  }
-}
-document.getElementById('adminModal').addEventListener('click',e=>{
-  if(e.target.id==='adminModal')closeAdmin();
-});
+/* ===== ADMIN =====
+   Ancien système obsolète retiré — authentification via Netlify Identity + Decap CMS
+   Accès : https://dev.constructiontekoa.com/admin/
+*/
 
 /* ============================================================
    NETLIFY IDENTITY — Gère invitations et redirige vers /admin/

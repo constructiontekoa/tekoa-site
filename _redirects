@@ -1,0 +1,5 @@
+# Netlify redirects
+# Redirige constructiontekoa.ca (et www.) vers constructiontekoa.com
+# Code 301 = redirection permanente (bonne pratique SEO)
+https://constructiontekoa.ca/*         https://constructiontekoa.com/:splat   301!
+https://www.constructiontekoa.ca/*     https://constructiontekoa.com/:splat   301!
