@@ -1156,36 +1156,136 @@ function applyLang(lang){
 }
 applyLang(currentLang); // Au chargement
 
-/* ===== FORMULAIRE : PHOTOS UPLOAD ===== */
-const photosInput=document.getElementById('photosInput');
-const photosList=document.getElementById('photosList');
-let selectedFiles=[];
-if(photosInput){
-  photosInput.addEventListener('change',()=>{
-    const files=Array.from(photosInput.files);
-    const maxSize=10*1024*1024;
-    const filtered=files.filter(f=>{
-      if(f.size>maxSize){alert(`"${f.name}" > 10 Mo`);return false;}
-      return true;
-    }).slice(0,8);
-    selectedFiles=filtered;
-    renderPhotosList();
+/* ===== FORMULAIRE : PHOTOS UPLOAD + COMPRESSION AUTOMATIQUE =====
+   Compression côté client via Canvas API (sans librairie) :
+   - Redimensionne à 1920px max (largeur ou hauteur)
+   - Qualité JPEG 85%
+   - Conserve ratio original
+   - Typique : photo iPhone 5 Mo → ~500-800 Ko (qualité visuelle identique)
+   Objectif : rester sous la limite Netlify Forms de 10 Mo total par soumission.
+*/
+const MAX_TOTAL_SIZE=9*1024*1024; // 9 Mo marge sécurité vs limite Netlify 10 Mo
+const MAX_PHOTOS=8;
+const MAX_DIM=1920;
+const JPEG_QUALITY=0.85;
+
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>MAX_DIM||h>MAX_DIM){
+          if(w>h){h=Math.round(h*MAX_DIM/w);w=MAX_DIM;}
+          else{w=Math.round(w*MAX_DIM/h);h=MAX_DIM;}
+        }
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h); // fond blanc pour PNG transparents
+        ctx.drawImage(img,0,0,w,h);
+        canvas.toBlob(blob=>{
+          if(!blob){reject(new Error('Compression failed'));return;}
+          // Nouveau nom .jpg si source était PNG/autre
+          const baseName=file.name.replace(/\.[^.]+$/,'')+'.jpg';
+          const compressed=new File([blob],baseName,{type:'image/jpeg',lastModified:Date.now()});
+          resolve({original:file,compressed:compressed});
+        },'image/jpeg',JPEG_QUALITY);
+      };
+      img.onerror=()=>reject(new Error('Image load failed'));
+      img.src=e.target.result;
+    };
+    reader.onerror=()=>reject(new Error('File read failed'));
+    reader.readAsDataURL(file);
   });
 }
+
+function fmtMB(bytes){return (bytes/(1024*1024)).toFixed(2);}
+
+const photosInput=document.getElementById('photosInput');
+const photosList=document.getElementById('photosList');
+let selectedFiles=[]; // chaque élément: {file, originalSize}
+
+if(photosInput){
+  photosInput.addEventListener('change',async ()=>{
+    const files=Array.from(photosInput.files).slice(0,MAX_PHOTOS-selectedFiles.length);
+    if(!files.length)return;
+    const trigger=document.querySelector('.photos-trigger');
+    const origTxt=trigger?trigger.textContent:'';
+    if(trigger)trigger.textContent=(currentLang==='en'?'⏳ Optimizing photos...':'⏳ Optimisation des photos...');
+
+    for(const f of files){
+      if(!f.type.startsWith('image/')){
+        alert((currentLang==='en'?'Not an image: ':'Pas une image : ')+f.name);
+        continue;
+      }
+      try{
+        const{compressed}=await compressImage(f);
+        selectedFiles.push({file:compressed,originalSize:f.size});
+        renderPhotosList();
+      }catch(err){
+        alert((currentLang==='en'?'Could not process ':'Impossible de traiter ')+f.name);
+      }
+    }
+    if(trigger)trigger.textContent=origTxt;
+    photosInput.value=''; // reset pour permettre re-upload du même fichier
+    checkTotalSize();
+  });
+}
+
+function totalSize(){return selectedFiles.reduce((s,x)=>s+x.file.size,0);}
+
+function checkTotalSize(){
+  const submitBtn=document.getElementById('submitBtn');
+  const total=totalSize();
+  if(total>MAX_TOTAL_SIZE){
+    if(submitBtn){
+      submitBtn.disabled=true;
+      submitBtn.style.background='#c0392b';
+      submitBtn.style.color='#fff';
+      submitBtn.textContent=(currentLang==='en'?'⚠ Photos too large ('+fmtMB(total)+' MB)':'⚠ Photos trop volumineuses ('+fmtMB(total)+' Mo)');
+    }
+    return false;
+  } else {
+    if(submitBtn && submitBtn.disabled && submitBtn.style.background==='rgb(192, 57, 43)'){
+      submitBtn.disabled=false;
+      submitBtn.style.background='';submitBtn.style.color='';
+      submitBtn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
+    }
+    return true;
+  }
+}
+
 function renderPhotosList(){
   if(!photosList)return;
   photosList.innerHTML='';
-  selectedFiles.forEach((f,i)=>{
+  selectedFiles.forEach((x,i)=>{
     const chip=document.createElement('div');
     chip.className='photo-chip';
-    const kb=Math.round(f.size/1024);
-    chip.innerHTML=`📷 ${f.name} <em style="font-size:.7rem;color:var(--gray)">(${kb} Ko)</em> <span class="x" data-i="${i}">×</span>`;
+    const kb=Math.round(x.file.size/1024);
+    const origKb=Math.round(x.originalSize/1024);
+    const compressed=x.originalSize>x.file.size*1.1;
+    const info=compressed
+      ? `<em style="font-size:.7rem;color:var(--gray)">(${origKb} Ko → <strong style="color:#1f8b3a">${kb} Ko</strong>)</em>`
+      : `<em style="font-size:.7rem;color:var(--gray)">(${kb} Ko)</em>`;
+    chip.innerHTML=`📷 ${x.file.name} ${info} <span class="x" data-i="${i}">×</span>`;
     photosList.appendChild(chip);
   });
+  // Afficher le total si plusieurs photos
+  if(selectedFiles.length>0){
+    const total=totalSize();
+    const totalDiv=document.createElement('div');
+    totalDiv.style.cssText='font-size:.78rem;color:var(--gray);margin-top:.5rem;font-style:italic';
+    const warn=total>MAX_TOTAL_SIZE?' ⚠':'';
+    totalDiv.innerHTML=(currentLang==='en'?'Total: ':'Total : ')+`<strong>${fmtMB(total)} Mo</strong> / 9 Mo max${warn}`;
+    photosList.appendChild(totalDiv);
+  }
   photosList.querySelectorAll('.x').forEach(x=>{
     x.onclick=()=>{
       selectedFiles.splice(parseInt(x.getAttribute('data-i')),1);
       renderPhotosList();
+      checkTotalSize();
     };
   });
 }
@@ -1203,22 +1303,30 @@ function handleSubmit(e){
   // Vérifier reCAPTCHA Google
   const recaptchaResponse=(typeof grecaptcha!=='undefined')?grecaptcha.getResponse():'';
   if(!recaptchaResponse){alert(currentLang==='en'?'Please complete the security verification.':'Veuillez compléter la vérification de sécurité.');return;}
+  // Vérifier taille totale photos
+  const total=totalSize();
+  if(total>MAX_TOTAL_SIZE){
+    alert(currentLang==='en'
+      ? `Total photo size (${fmtMB(total)} MB) exceeds the 9 MB limit.\n\nPlease remove some photos or use smaller images.`
+      : `La taille totale des photos (${fmtMB(total)} Mo) dépasse la limite de 9 Mo.\n\nVeuillez retirer des photos ou en utiliser de plus petites.`);
+    return;
+  }
 
   const btn=document.getElementById('submitBtn');
   const form=e.target;
   btn.disabled=true;
   btn.textContent=(currentLang==='en'?'Sending...':'Envoi en cours...');
 
-  // FormData capture tous les champs du formulaire (y compris form-name + bot-field)
+  // FormData capture tous les champs du formulaire (y compris form-name + bot-field + g-recaptcha-response)
   const fd=new FormData(form);
-  // Attacher les photos sélectionnées via le FileReader custom (sinon pas de photos envoyées)
-  selectedFiles.forEach((f,i)=>fd.append('photo_'+(i+1),f,f.name));
+  // Attacher les photos compressées
+  selectedFiles.forEach((x,i)=>fd.append('photo_'+(i+1),x.file,x.file.name));
 
   // POST vers "/" = Netlify intercepte les POST multipart des formulaires enregistrés
   fetch('/',{
     method:'POST',
     body:fd
-  }).then(r=>{
+  }).then(async r=>{
     if(r.ok){
       btn.textContent=(currentLang==='en'?'✓ Request sent — we\'ll reply soon!':'✓ Demande envoyée — nous vous répondrons sous peu!');
       btn.style.background='#1f8b3a';
@@ -1233,7 +1341,18 @@ function handleSubmit(e){
         if(typeof grecaptcha!=='undefined')grecaptcha.reset();
       },5000);
     } else {
-      alert((currentLang==='en'?'Submission error — HTTP ':'Erreur d\'envoi — HTTP ')+r.status+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com'));
+      let detail='';
+      try{detail=(await r.text()).slice(0,200);}catch(_){}
+      let userMsg;
+      if(r.status===400||r.status===413){
+        userMsg=(currentLang==='en'
+          ? `Submission rejected (HTTP ${r.status}).\n\nThis is usually because photos are too large. Current total: ${fmtMB(totalSize())} MB (max 9 MB).\n\nPlease remove some photos and try again, or email us directly at info@constructiontekoa.com`
+          : `Envoi refusé (HTTP ${r.status}).\n\nC'est généralement parce que les photos sont trop volumineuses. Total actuel : ${fmtMB(totalSize())} Mo (max 9 Mo).\n\nVeuillez retirer des photos et réessayer, ou nous écrire directement à info@constructiontekoa.com`);
+      } else {
+        userMsg=(currentLang==='en'?'Submission error — HTTP ':'Erreur d\'envoi — HTTP ')+r.status+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com');
+      }
+      console.error('Netlify Forms response:',r.status,detail);
+      alert(userMsg);
       btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
       btn.disabled=false;
     }
