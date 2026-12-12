@@ -990,8 +990,8 @@ footer{
       <div class="cl"><div class="cic">📘</div><div class="ct"><label>Facebook</label><a href="#" onclick="event.preventDefault();alert(currentLang==='en'?'The Facebook page is being created. The link will be added soon.':'La page Facebook est en cours de création. Le lien sera ajouté prochainement.');" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</a></div></div>
     </div>
 
-    <!-- FORMULAIRE DEVIS COMPLET - prêt pour Formspree -->
-    <form id="devisForm" onsubmit="handleSubmit(event)" enctype="multipart/form-data">
+    <!-- FORMULAIRE DEVIS COMPLET - connecté à Formspree -->
+    <form id="devisForm" action="https://formspree.io/f/meakgjkl" method="POST" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
       <div class="fr">
         <div class="fg"><label data-fr="Prénom *" data-en="First name *">Prénom *</label><input type="text" name="prenom" placeholder="Jean" required autocomplete="given-name" data-fr-ph="Jean" data-en-ph="John"></div>
         <div class="fg"><label data-fr="Nom *" data-en="Last name *">Nom *</label><input type="text" name="nom" placeholder="Tremblay" required autocomplete="family-name" data-fr-ph="Tremblay" data-en-ph="Smith"></div>
@@ -1208,30 +1208,61 @@ function toggleCaptcha(){
   }
 }
 
-/* ===== FORMULAIRE : SOUMISSION (démo — à remplacer par Formspree) ===== */
+/* ===== FORMULAIRE : SOUMISSION VIA FORMSPREE ===== */
+const FORMSPREE_ENDPOINT='https://formspree.io/f/meakgjkl';
+
 function handleSubmit(e){
   e.preventDefault();
   const consent=document.getElementById('consentLoi25').checked;
   if(!consent){alert(currentLang==='en'?'Please accept the privacy policy to continue.':'Veuillez accepter la politique de confidentialité pour continuer.');return;}
   if(!captchaOk){alert(currentLang==='en'?'Please complete the security verification.':'Veuillez compléter la vérification de sécurité.');return;}
+
   const btn=document.getElementById('submitBtn');
+  const form=e.target;
   btn.disabled=true;
   btn.textContent=(currentLang==='en'?'Sending...':'Envoi en cours...');
-  // DÉMO
-  setTimeout(()=>{
-    btn.textContent=(currentLang==='en'?'✓ Request sent — we\'ll reply soon!':'✓ Demande envoyée — nous vous répondrons sous peu!');
-    btn.style.background='#1f8b3a';
-    setTimeout(()=>{
-      btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
-      btn.style.background='';
-      btn.disabled=false;
-      e.target.reset();
-      selectedFiles=[];renderPhotosList();
-      captchaOk=false;
-      document.getElementById('captchaBlock').classList.remove('checked');
-      document.getElementById('captchaBox').textContent='';
-    },4000);
-  },1200);
+
+  // FormData capture tous les champs + fichiers
+  const fd=new FormData(form);
+  // Attacher les photos sélectionnées (via FileReader)
+  selectedFiles.forEach((f,i)=>fd.append('photo_'+(i+1),f,f.name));
+  // Champ pour l'objet du courriel (visible dans Formspree)
+  fd.append('_subject','Nouvelle demande de devis — '+(fd.get('prenom')||'')+' '+(fd.get('nom')||''));
+
+  fetch(FORMSPREE_ENDPOINT,{
+    method:'POST',
+    body:fd,
+    headers:{'Accept':'application/json'}
+  }).then(r=>{
+    if(r.ok){
+      btn.textContent=(currentLang==='en'?'✓ Request sent — we\'ll reply soon!':'✓ Demande envoyée — nous vous répondrons sous peu!');
+      btn.style.background='#1f8b3a';
+      btn.style.color='#fff';
+      setTimeout(()=>{
+        btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
+        btn.style.background='';
+        btn.style.color='';
+        btn.disabled=false;
+        form.reset();
+        selectedFiles=[];renderPhotosList();
+        captchaOk=false;
+        document.getElementById('captchaBlock').classList.remove('checked');
+        document.getElementById('captchaBox').textContent='';
+      },5000);
+    } else {
+      return r.json().then(data=>{
+        const msg=(data.errors&&data.errors.length)?data.errors.map(x=>x.message).join(', '):'HTTP '+r.status;
+        alert((currentLang==='en'?'Submission error: ':'Erreur d\'envoi : ')+msg+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com'));
+        btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
+        btn.disabled=false;
+      });
+    }
+  }).catch(err=>{
+    console.error('Formspree error:',err);
+    alert(currentLang==='en'?'Network error. Please try again or email us directly at info@constructiontekoa.com':'Erreur réseau. Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com');
+    btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
+    btn.disabled=false;
+  });
 }
 
 /* ===== ADMIN =====
