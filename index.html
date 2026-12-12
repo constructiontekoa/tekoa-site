@@ -24,6 +24,7 @@
 
 <!-- Netlify Identity widget : détecte les liens d'invitation et gère le login admin -->
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <style>
 /* =============================================
@@ -991,7 +992,7 @@ footer{
     </div>
 
     <!-- FORMULAIRE DEVIS COMPLET - connecté à Netlify Forms (gratuit, supporte uploads) -->
-    <form id="devisForm" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+    <form id="devisForm" name="devis" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
       <!-- Champ obligatoire pour Netlify Forms (identifie la source du formulaire) -->
       <input type="hidden" name="form-name" value="devis">
       <!-- Honeypot anti-spam : si rempli = bot, soumission rejetée -->
@@ -1032,14 +1033,10 @@ footer{
         </div>
       </div>
 
-      <!-- CAPTCHA -->
+      <!-- reCAPTCHA Google v2 (Site Key publique — vérification serveur par Netlify via SITE_RECAPTCHA_SECRET) -->
       <div class="fg">
         <label data-fr="Vérification de sécurité *" data-en="Security verification *">Vérification de sécurité *</label>
-        <div class="captcha-block" id="captchaBlock" onclick="toggleCaptcha()">
-          <div class="captcha-box" id="captchaBox"></div>
-          <div class="captcha-label" data-fr="Je ne suis pas un robot" data-en="I'm not a robot">Je ne suis pas un robot</div>
-          <div class="captcha-logo"><strong>reCAPTCHA</strong><span data-fr="Confidentialité · Conditions" data-en="Privacy · Terms">Confidentialité · Conditions</span></div>
-        </div>
+        <div class="g-recaptcha" data-sitekey="6LeFP0YuAAAAACa7y23uyyUHVD1-mfrNHi1SHNu4"></div>
       </div>
 
       <!-- LOI 25 - CASE OBLIGATOIRE -->
@@ -1193,27 +1190,9 @@ function renderPhotosList(){
   });
 }
 
-/* ===== FORMULAIRE : CAPTCHA (placeholder — à remplacer par reCAPTCHA réel) ===== */
-let captchaOk=false;
-function toggleCaptcha(){
-  const block=document.getElementById('captchaBlock');
-  const box=document.getElementById('captchaBox');
-  if(!captchaOk){
-    box.textContent='⏳';
-    setTimeout(()=>{
-      captchaOk=true;
-      block.classList.add('checked');
-      box.textContent='✓';
-    },500);
-  } else {
-    captchaOk=false;
-    block.classList.remove('checked');
-    box.textContent='';
-  }
-}
-
-/* ===== FORMULAIRE : SOUMISSION VIA NETLIFY FORMS =====
+/* ===== FORMULAIRE : SOUMISSION VIA NETLIFY FORMS + reCAPTCHA Google v2 =====
    Gratuit — 100 soumissions/mois + uploads jusqu'à 10 Mo par fichier.
+   reCAPTCHA v2 géré automatiquement par Netlify (env vars SITE_RECAPTCHA_KEY/SECRET).
    Les soumissions sont visibles dans Netlify dashboard (Forms section)
    ET envoyées par courriel (configurer dans Netlify → Forms → Notifications).
 */
@@ -1221,7 +1200,9 @@ function handleSubmit(e){
   e.preventDefault();
   const consent=document.getElementById('consentLoi25').checked;
   if(!consent){alert(currentLang==='en'?'Please accept the privacy policy to continue.':'Veuillez accepter la politique de confidentialité pour continuer.');return;}
-  if(!captchaOk){alert(currentLang==='en'?'Please complete the security verification.':'Veuillez compléter la vérification de sécurité.');return;}
+  // Vérifier reCAPTCHA Google
+  const recaptchaResponse=(typeof grecaptcha!=='undefined')?grecaptcha.getResponse():'';
+  if(!recaptchaResponse){alert(currentLang==='en'?'Please complete the security verification.':'Veuillez compléter la vérification de sécurité.');return;}
 
   const btn=document.getElementById('submitBtn');
   const form=e.target;
@@ -1249,9 +1230,7 @@ function handleSubmit(e){
         btn.disabled=false;
         form.reset();
         selectedFiles=[];renderPhotosList();
-        captchaOk=false;
-        document.getElementById('captchaBlock').classList.remove('checked');
-        document.getElementById('captchaBox').textContent='';
+        if(typeof grecaptcha!=='undefined')grecaptcha.reset();
       },5000);
     } else {
       alert((currentLang==='en'?'Submission error — HTTP ':'Erreur d\'envoi — HTTP ')+r.status+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com'));
