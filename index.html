@@ -990,8 +990,12 @@ footer{
       <div class="cl"><div class="cic">📘</div><div class="ct"><label>Facebook</label><a href="#" onclick="event.preventDefault();alert(currentLang==='en'?'The Facebook page is being created. The link will be added soon.':'La page Facebook est en cours de création. Le lien sera ajouté prochainement.');" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</a></div></div>
     </div>
 
-    <!-- FORMULAIRE DEVIS COMPLET - connecté à Formspree -->
-    <form id="devisForm" action="https://formspree.io/f/meakgjkl" method="POST" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+    <!-- FORMULAIRE DEVIS COMPLET - connecté à Netlify Forms (gratuit, supporte uploads) -->
+    <form id="devisForm" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+      <!-- Champ obligatoire pour Netlify Forms (identifie la source du formulaire) -->
+      <input type="hidden" name="form-name" value="devis">
+      <!-- Honeypot anti-spam : si rempli = bot, soumission rejetée -->
+      <p style="position:absolute;left:-9999px"><label>Ne pas remplir : <input name="bot-field"></label></p>
       <div class="fr">
         <div class="fg"><label data-fr="Prénom *" data-en="First name *">Prénom *</label><input type="text" name="prenom" placeholder="Jean" required autocomplete="given-name" data-fr-ph="Jean" data-en-ph="John"></div>
         <div class="fg"><label data-fr="Nom *" data-en="Last name *">Nom *</label><input type="text" name="nom" placeholder="Tremblay" required autocomplete="family-name" data-fr-ph="Tremblay" data-en-ph="Smith"></div>
@@ -1208,9 +1212,11 @@ function toggleCaptcha(){
   }
 }
 
-/* ===== FORMULAIRE : SOUMISSION VIA FORMSPREE ===== */
-const FORMSPREE_ENDPOINT='https://formspree.io/f/meakgjkl';
-
+/* ===== FORMULAIRE : SOUMISSION VIA NETLIFY FORMS =====
+   Gratuit — 100 soumissions/mois + uploads jusqu'à 10 Mo par fichier.
+   Les soumissions sont visibles dans Netlify dashboard (Forms section)
+   ET envoyées par courriel (configurer dans Netlify → Forms → Notifications).
+*/
 function handleSubmit(e){
   e.preventDefault();
   const consent=document.getElementById('consentLoi25').checked;
@@ -1222,17 +1228,15 @@ function handleSubmit(e){
   btn.disabled=true;
   btn.textContent=(currentLang==='en'?'Sending...':'Envoi en cours...');
 
-  // FormData capture tous les champs + fichiers
+  // FormData capture tous les champs du formulaire (y compris form-name + bot-field)
   const fd=new FormData(form);
-  // Attacher les photos sélectionnées (via FileReader)
+  // Attacher les photos sélectionnées via le FileReader custom (sinon pas de photos envoyées)
   selectedFiles.forEach((f,i)=>fd.append('photo_'+(i+1),f,f.name));
-  // Champ pour l'objet du courriel (visible dans Formspree)
-  fd.append('_subject','Nouvelle demande de devis — '+(fd.get('prenom')||'')+' '+(fd.get('nom')||''));
 
-  fetch(FORMSPREE_ENDPOINT,{
+  // POST vers "/" = Netlify intercepte les POST multipart des formulaires enregistrés
+  fetch('/',{
     method:'POST',
-    body:fd,
-    headers:{'Accept':'application/json'}
+    body:fd
   }).then(r=>{
     if(r.ok){
       btn.textContent=(currentLang==='en'?'✓ Request sent — we\'ll reply soon!':'✓ Demande envoyée — nous vous répondrons sous peu!');
@@ -1250,15 +1254,12 @@ function handleSubmit(e){
         document.getElementById('captchaBox').textContent='';
       },5000);
     } else {
-      return r.json().then(data=>{
-        const msg=(data.errors&&data.errors.length)?data.errors.map(x=>x.message).join(', '):'HTTP '+r.status;
-        alert((currentLang==='en'?'Submission error: ':'Erreur d\'envoi : ')+msg+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com'));
-        btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
-        btn.disabled=false;
-      });
+      alert((currentLang==='en'?'Submission error — HTTP ':'Erreur d\'envoi — HTTP ')+r.status+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com'));
+      btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
+      btn.disabled=false;
     }
   }).catch(err=>{
-    console.error('Formspree error:',err);
+    console.error('Netlify Forms error:',err);
     alert(currentLang==='en'?'Network error. Please try again or email us directly at info@constructiontekoa.com':'Erreur réseau. Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com');
     btn.textContent=(currentLang==='en'?'Send my request →':'Envoyer ma demande →');
     btn.disabled=false;
