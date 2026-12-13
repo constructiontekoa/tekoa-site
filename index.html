@@ -1035,9 +1035,17 @@ footer{
       <div class="fg">
         <label data-fr="Photos du projet (facultatif mais recommandé)" data-en="Project photos (optional but recommended)">Photos du projet (facultatif mais recommandé)</label>
         <div class="photos-block">
-          <input type="file" id="photosInput" name="photos[]" class="photos-input" accept="image/*" multiple>
+          <!-- Sélecteur visible (sans name : n'est pas envoyé tel quel) -->
+          <input type="file" id="photosInput" class="photos-input" accept="image/*" multiple>
+          <!-- Netlify Forms : 1 seul fichier par champ → 8 champs distincts détectés au déploiement -->
+          <div style="display:none" aria-hidden="true">
+            <input type="file" name="photo1" tabindex="-1"><input type="file" name="photo2" tabindex="-1">
+            <input type="file" name="photo3" tabindex="-1"><input type="file" name="photo4" tabindex="-1">
+            <input type="file" name="photo5" tabindex="-1"><input type="file" name="photo6" tabindex="-1">
+            <input type="file" name="photo7" tabindex="-1"><input type="file" name="photo8" tabindex="-1">
+          </div>
           <label for="photosInput" class="photos-trigger" data-fr="📎 Joindre des photos" data-en="📎 Attach photos">📎 Joindre des photos</label>
-          <p class="photos-help" data-fr="<strong>Astuce :</strong> ajouter des photos de votre espace ou de l'état actuel du site nous aide grandement à mieux comprendre votre projet et à préparer une soumission plus précise. <em>JPG, PNG — max 10 Mo par photo, jusqu'à 8 photos.</em>" data-en="<strong>Tip:</strong> adding photos of your space or the current site state greatly helps us understand your project and prepare a more accurate quote. <em>JPG, PNG — max 10 MB per photo, up to 8 photos.</em>"><strong>Astuce :</strong> ajouter des photos de votre espace ou de l'état actuel du site nous aide grandement à mieux comprendre votre projet et à préparer une soumission plus précise. <em>JPG, PNG — max 10 Mo par photo, jusqu'à 8 photos.</em></p>
+          <p class="photos-help" data-fr="<strong>Astuce :</strong> ajouter des photos de votre espace ou de l'état actuel du site nous aide grandement à mieux comprendre votre projet et à préparer une soumission plus précise. <em>JPG, PNG — optimisées automatiquement, jusqu'à 8 photos.</em>" data-en="<strong>Tip:</strong> adding photos of your space or the current site state greatly helps us understand your project and prepare a more accurate quote. <em>JPG, PNG — automatically optimized, up to 8 photos.</em>"><strong>Astuce :</strong> ajouter des photos de votre espace ou de l'état actuel du site nous aide grandement à mieux comprendre votre projet et à préparer une soumission plus précise. <em>JPG, PNG — optimisées automatiquement, jusqu'à 8 photos.</em></p>
           <div class="photos-list" id="photosList"></div>
         </div>
       </div>
@@ -1171,9 +1179,9 @@ applyLang(currentLang); // Au chargement
    - Qualité JPEG 85%
    - Conserve ratio original
    - Typique : photo iPhone 5 Mo → ~500-800 Ko (qualité visuelle identique)
-   Objectif : rester sous la limite Netlify Forms de 10 Mo total par soumission.
+   Objectif : rester sous la limite Netlify Forms de 8 Mo par soumission.
 */
-const MAX_TOTAL_SIZE=9*1024*1024; // 9 Mo marge sécurité vs limite Netlify 10 Mo
+const MAX_TOTAL_SIZE=7*1024*1024; // 7 Mo : marge vs limite Netlify de 8 Mo par requête (docs Netlify)
 const MAX_PHOTOS=8;
 const MAX_DIM=1920;
 const JPEG_QUALITY=0.85;
@@ -1287,7 +1295,7 @@ function renderPhotosList(){
     const totalDiv=document.createElement('div');
     totalDiv.style.cssText='font-size:.78rem;color:var(--gray);margin-top:.5rem;font-style:italic';
     const warn=total>MAX_TOTAL_SIZE?' ⚠':'';
-    totalDiv.innerHTML=(currentLang==='en'?'Total: ':'Total : ')+`<strong>${fmtMB(total)} Mo</strong> / 9 Mo max${warn}`;
+    totalDiv.innerHTML=(currentLang==='en'?'Total: ':'Total : ')+`<strong>${fmtMB(total)} Mo</strong> / 7 Mo max${warn}`;
     photosList.appendChild(totalDiv);
   }
   photosList.querySelectorAll('.x').forEach(x=>{
@@ -1300,7 +1308,7 @@ function renderPhotosList(){
 }
 
 /* ===== FORMULAIRE : SOUMISSION VIA NETLIFY FORMS + reCAPTCHA Google v2 =====
-   Gratuit — 100 soumissions/mois + uploads jusqu'à 10 Mo par fichier.
+   Gratuit — 100 soumissions/mois + 1 fichier par champ, 8 Mo max par requête.
    reCAPTCHA v2 géré automatiquement par Netlify (env vars SITE_RECAPTCHA_KEY/SECRET).
    Les soumissions sont visibles dans Netlify dashboard (Forms section)
    ET envoyées par courriel (configurer dans Netlify → Forms → Notifications).
@@ -1316,8 +1324,8 @@ function handleSubmit(e){
   const total=totalSize();
   if(total>MAX_TOTAL_SIZE){
     alert(currentLang==='en'
-      ? `Total photo size (${fmtMB(total)} MB) exceeds the 9 MB limit.\n\nPlease remove some photos or use smaller images.`
-      : `La taille totale des photos (${fmtMB(total)} Mo) dépasse la limite de 9 Mo.\n\nVeuillez retirer des photos ou en utiliser de plus petites.`);
+      ? `Total photo size (${fmtMB(total)} MB) exceeds the 7 MB limit.\n\nPlease remove some photos or use smaller images.`
+      : `La taille totale des photos (${fmtMB(total)} Mo) dépasse la limite de 7 Mo.\n\nVeuillez retirer des photos ou en utiliser de plus petites.`);
     return;
   }
 
@@ -1328,10 +1336,9 @@ function handleSubmit(e){
 
   // FormData capture tous les champs du formulaire (y compris form-name + bot-field + g-recaptcha-response)
   const fd=new FormData(form);
-  // Retirer les entrées photos[] vides capturées par FormData (input réinitialisé après compression)
-  fd.delete('photos[]');
-  // Attacher les photos compressées sous le MÊME nom de champ que celui enregistré par Netlify
-  selectedFiles.forEach(x=>fd.append('photos[]',x.file,x.file.name));
+  // Netlify Forms n'accepte qu'UN fichier par champ : photo1 … photo8 (déclarés dans le HTML)
+  for(let i=1;i<=MAX_PHOTOS;i++)fd.delete('photo'+i);
+  selectedFiles.forEach((x,i)=>fd.set('photo'+(i+1),x.file,x.file.name));
 
   // POST vers "/" = Netlify intercepte les POST multipart des formulaires enregistrés
   fetch('/',{
@@ -1357,8 +1364,8 @@ function handleSubmit(e){
       let userMsg;
       if(r.status===400||r.status===413){
         userMsg=(currentLang==='en'
-          ? `Submission rejected (HTTP ${r.status}).\n\nThis is usually because photos are too large. Current total: ${fmtMB(totalSize())} MB (max 9 MB).\n\nPlease remove some photos and try again, or email us directly at info@constructiontekoa.com`
-          : `Envoi refusé (HTTP ${r.status}).\n\nC'est généralement parce que les photos sont trop volumineuses. Total actuel : ${fmtMB(totalSize())} Mo (max 9 Mo).\n\nVeuillez retirer des photos et réessayer, ou nous écrire directement à info@constructiontekoa.com`);
+          ? `Submission rejected (HTTP ${r.status}).\n\nThis is usually because photos are too large. Current total: ${fmtMB(totalSize())} MB (max 7 MB).\n\nPlease remove some photos and try again, or email us directly at info@constructiontekoa.com`
+          : `Envoi refusé (HTTP ${r.status}).\n\nC'est généralement parce que les photos sont trop volumineuses. Total actuel : ${fmtMB(totalSize())} Mo (max 7 Mo).\n\nVeuillez retirer des photos et réessayer, ou nous écrire directement à info@constructiontekoa.com`);
       } else {
         userMsg=(currentLang==='en'?'Submission error — HTTP ':'Erreur d\'envoi — HTTP ')+r.status+'\n\n'+(currentLang==='en'?'Please try again or email us directly at info@constructiontekoa.com':'Veuillez réessayer ou nous écrire directement à info@constructiontekoa.com');
       }
