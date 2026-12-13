@@ -7,9 +7,9 @@ public_folder: "/uploads"
 
 locale: 'fr'
 
-site_url: https://dev.constructiontekoa.com
-display_url: https://dev.constructiontekoa.com
-logo_url: https://dev.constructiontekoa.com/logo-icone-couleur.png
+site_url: https://constructiontekoa.com
+display_url: https://constructiontekoa.com
+logo_url: https://constructiontekoa.com/logo-icone-couleur.png
 
 collections:
   # ============ 1. COORDONNÉES ============
