@@ -11,7 +11,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Construction Tekoa — Entrepreneur général · Grand Montréal</title>
 <meta name="description" content="Construction Tekoa inc. — Rénovation résidentielle et commerciale, excavation, entrée d'eau et d'égoût, aménagement paysager. Laval & Grand Montréal.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<link rel="canonical" href="https://constructiontekoa.com/">
+<meta property="og:title" content="Construction Tekoa — Entrepreneur général · Grand Montréal">
+<meta property="og:description" content="Rénovation résidentielle et commerciale, excavation, entrée d'eau et d'égoût, aménagement paysager. Laval & Grand Montréal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://constructiontekoa.com/">
+<meta property="og:image" content="https://constructiontekoa.com/logo-h-couleur.png">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
 
 <!-- Favicon + Apple touch icon (icone officielle TK) -->
 <link rel="icon" type="image/png" href="logo-icone-couleur.png">
@@ -1319,8 +1328,10 @@ function handleSubmit(e){
 
   // FormData capture tous les champs du formulaire (y compris form-name + bot-field + g-recaptcha-response)
   const fd=new FormData(form);
-  // Attacher les photos compressées
-  selectedFiles.forEach((x,i)=>fd.append('photo_'+(i+1),x.file,x.file.name));
+  // Retirer les entrées photos[] vides capturées par FormData (input réinitialisé après compression)
+  fd.delete('photos[]');
+  // Attacher les photos compressées sous le MÊME nom de champ que celui enregistré par Netlify
+  selectedFiles.forEach(x=>fd.append('photos[]',x.file,x.file.name));
 
   // POST vers "/" = Netlify intercepte les POST multipart des formulaires enregistrés
   fetch('/',{
